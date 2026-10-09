@@ -92,9 +92,14 @@ const experiences = [
 ];
 
 function Mark() {
-  return <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-label="Syed Ali Mustafa Wasti monogram">
-    <rect width="40" height="40" rx="10" fill="currentColor" />
-    <path className="mark-stroke" d="m8 27 8-15 8 15m-13-5h10m2-10 5 15 5-15" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
+  return <svg className="brand-logo" width="40" height="40" viewBox="0 0 48 48" fill="none" role="img" aria-label="Syed Ali Mustafa Wasti, SW monogram">
+    <title>Syed Ali Mustafa Wasti · SW monogram</title>
+    <path className="logo-surface" d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z"/>
+    <path className="logo-outline" d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z" strokeWidth="1.2"/>
+    <g stroke="currentColor" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter">
+      <path d="M22 14H14L10 18V21L22 27V30L18 34H10"/>
+      <path d="M26 14L29 34L34 24L39 34L42 14"/>
+    </g>
   </svg>;
 }
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
