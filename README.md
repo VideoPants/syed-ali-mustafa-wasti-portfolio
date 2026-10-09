@@ -4,6 +4,12 @@ A React portfolio rebuilt from the supplied CV. Uses Vite, Motion for React, and
 
 The custom SW brand mark uses drawn geometric letterforms and a chamfered frame, paired with the full-name wordmark. The header SVG adapts to light/dark theme tokens. `public/syed-wasti-logo.svg` is the standalone vector version, and `public/favicon.svg` is a high-contrast small-size variant.
 
+## Motion visibility and controls
+
+The motion toggle has explicit automatic/on/off policy. Automatic mode respects the device's reduced-motion preference; clicking Enable animations explicitly opts into motion even when that preference is enabled. The app-level MotionPreference context controls effects and transition durations. MotionConfig uses `never` because device preference is already handled by that explicit app policy, avoiding stale visual-element reduced-motion decisions when the toggle changes. The toggle shows its effective state rather than a misleading pause icon.
+
+The React Bits Aurora shader uses physical canvas dimensions for `gl_FragCoord` normalization, including capped DPR scaling. A more visible aurora and CSS atmospheric drift appear in both themes; the CSS layer also supplies moving fallback visuals without WebGL. Motion drives the cursor ring and terminal float; the terminal settles when hovered or keyboard-focused. Cursor decoration remains desktop/fine-pointer only and does not replace the native cursor. Pause stops the procedural background and atmospheric loops, hides the cursor decoration, and reduces interface transitions. Anime.js counters and terminal-line effects use the same effective motion state.
+
 ## Run
 
 ```sh

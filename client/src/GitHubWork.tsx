@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useMotionEnabled } from "./MotionPreference";
 import { ArrowUpRight, ChevronDown, Code2, GitPullRequest, Github, Search, X } from "lucide-react";
 import { contributions, githubRepos } from "./githubData";
 
@@ -12,7 +13,7 @@ export default function GitHubWork() {
   const [query, setQuery] = useState("");
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
-  const reduced = useReducedMotion();
+  const reduced = !useMotionEnabled();
   const terms = query.trim().toLowerCase().split(/\s+/);
   const match = (text: string) => terms.every(t => text.toLowerCase().includes(t));
   const repos = githubRepos.filter(r => (kind === "All repositories" || r.kind === kind) &&

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useMotionEnabled } from "./MotionPreference";
 import { ChevronDown, Search, X } from "lucide-react";
 import courses from "./courses.json";
 import { courseTags } from "./courseTags";
@@ -22,7 +23,7 @@ const subjectNames: Record<string, string> = {
 function CourseEntry({ course, onTagClick }: { course: typeof courses[number]; onTagClick: (tag: string) => void }) {
   const [open, setOpen] = useState(false);
   const [allTopics, setAllTopics] = useState(false);
-  const reduced = useReducedMotion();
+  const reduced = !useMotionEnabled();
   const id = course.code.replace(" ", "-").toLowerCase();
   const tags = courseTags[course.code];
   const topics = allTopics ? tags.topics : tags.topics.slice(0, 5);
@@ -85,7 +86,7 @@ export default function Coursework() {
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("All subjects");
   const [tagFilter, setTagFilter] = useState("");
-  const reduced = useReducedMotion();
+  const reduced = !useMotionEnabled();
   const counts: Record<Scope, number> = {
     "Relevant": courses.filter(c => relevantCodes.has(c.code)).length,
     "All courses": courses.length,
@@ -121,7 +122,7 @@ export default function Coursework() {
         {scopes.map(s => <button key={s} aria-pressed={scope === s} onClick={() => setScope(s)}
           data-testid={`courses-filter-${s}`} className={scope === s ? "active" : ""}>
           {scope === s && <motion.span layoutId="course-scope-pill" className="filter-pill"
-            transition={{ type: "spring", stiffness: 260, damping: 28 }}/>}
+            transition={reduced?{duration:0}:{ type: "spring", stiffness: 260, damping: 28 }}/>}
           <span className="filter-text">{s}</span><span className="filter-count">{counts[s]}</span>
         </button>)}
       </div>

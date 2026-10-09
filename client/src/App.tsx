@@ -9,6 +9,7 @@ import BlurText from "./components/BlurText";
 import Magnet from "./components/Magnet";
 import Coursework from "./Coursework";
 import GitHubWork from "./GitHubWork";
+import { MotionPreference, useMotionEnabled } from "./MotionPreference";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, Database,
   Github, Linkedin, Mail, Moon, Sun, Pause, Play, MapPin, Code2, Terminal
@@ -103,10 +104,10 @@ function Mark() {
   </svg>;
 }
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const reduced = useReducedMotion();
-  return <motion.div className={className} initial={reduced ? false : { opacity: 0.25 }}
-    whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.1 }}
-    transition={{ duration: 0.6 }}>{children}</motion.div>;
+  const enabled = useMotionEnabled();
+  return <motion.div className={className} initial={enabled ? { opacity: 0.25, filter: "blur(3px)" } : false}
+    whileInView={{ opacity: 1, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: enabled ? 0.6 : 0 }}>{children}</motion.div>;
 }
 function ExtLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
@@ -123,7 +124,7 @@ function CursorHalo({ enabled }: { enabled: boolean }) {
       return;
     }
     const move = (e: PointerEvent) => {
-      x.set(e.clientX - 16); y.set(e.clientY - 16);
+      x.set(e.clientX - 21); y.set(e.clientY - 21);
       setVisible(true);
       setActive(!!(e.target as Element)?.closest("button,a"));
     };
@@ -138,7 +139,7 @@ function CursorHalo({ enabled }: { enabled: boolean }) {
   return <motion.div aria-hidden="true" className="cursor-halo" data-testid="cursor-halo"
     style={{ x: smoothX, y: smoothY }}
     animate={{ opacity: enabled && visible ? 1 : 0, scale: active ? 1.65 : 1 }}
-    transition={{ type: "spring", stiffness: 300, damping: 25 }}/>;
+    transition={{ type: "spring", stiffness: 300, damping: 25 }}><span/></motion.div>;
 }
 function CountUp({ value, animated }: { value: string; animated: boolean }) {
   const ref = useRef<HTMLElement>(null);
@@ -192,7 +193,7 @@ function Profile({ animated }: { animated: boolean }) {
   ];
   return <motion.aside className="profile-window" aria-label="Developer profile terminal"
     data-testid="profile-terminal" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-    transition={{ ...spring, delay: 0.2 }}>
+    transition={animated ? { ...spring, delay: 0.2 } : { duration: 0 }}>
     <div className="window-chrome"><span className="window-controls" aria-hidden="true"><i/><i/><i/></span><span>ali@dubai:~</span><Terminal size={14}/></div>
     <div className="terminal-tabs" role="tablist" aria-label="Profile code files">
       {["profile.json", "stack.json"].map(t => <button role="tab" aria-selected={tab === t} key={t}
@@ -226,6 +227,7 @@ function Profile({ animated }: { animated: boolean }) {
   </motion.aside>;
 }
 function ProjectVisual({ id }: { id: string }) {
+  const enabled = useMotionEnabled();
   if (id === "myrit") return <div className="visual portal">
     <div className="portal-rail"><strong>myRIT</strong><span>Overview</span><span>Academics</span><span>Campus life</span></div>
     <div className="portal-main"><div className="mini-heading"><span>Your campus, in one place.</span><span className="mini-avatar">AW</span></div>
@@ -236,7 +238,7 @@ function ProjectVisual({ id }: { id: string }) {
   if (id === "gpu") return <div className="visual analysis">
     <div className="analysis-header"><span>MODEL OUTCOMES</span><Database size={18}/></div>
     <strong>99.47<span>% R²</span></strong>
-    <div className="data-bars" aria-hidden="true">{[30,48,40,60,51,78,69,85,76,94,87,100].map((h,i)=><motion.i key={i} initial={{ scaleY: 0.2 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: i*0.035, duration: 0.7 }} style={{height:`${h}%`}}/>)}</div>
+    <div className="data-bars" aria-hidden="true">{[30,48,40,60,51,78,69,85,76,94,87,100].map((h,i)=><motion.i key={i} initial={enabled?{ scaleY: 0.2 }:false} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: enabled?i*0.035:0, duration: enabled?0.7:0 }} style={{height:`${h}%`}}/>)}</div>
     <span className="chart-note">Illustrative feature signal, not measured values</span>
     <div className="analysis-footer"><span>2,514 daily records</span><span>28 features</span></div>
   </div>;
@@ -255,8 +257,9 @@ function ProjectVisual({ id }: { id: string }) {
 }
 const ProjectCard = forwardRef<HTMLElement, { project: typeof projects[number] }>(function ProjectCard({ project }, ref) {
   const [open, setOpen] = useState(false);
-  return <motion.article ref={ref} layout className={`project-card project-${project.id}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }} transition={spring} data-testid={`project-${project.id}`}>
+  const enabled = useMotionEnabled();
+  return <motion.article ref={ref} layout={enabled} className={`project-card project-${project.id}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+    exit={{ opacity: 0 }} transition={enabled?spring:{duration:0}} data-testid={`project-${project.id}`}>
     <div className="visual-label"><span>{project.category}</span><span>System / feature overview</span></div>
     <ProjectVisual id={project.id}/>
     <div className="project-content">
@@ -276,13 +279,16 @@ const ProjectCard = forwardRef<HTMLElement, { project: typeof projects[number] }
 function App() {
   const reduced = useReducedMotion();
   const [theme,setTheme] = useState(()=>window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  const [paused,setPaused] = useState(false);
+  const [motionMode,setMotionMode] = useState<"system"|"on"|"off">("system");
   const [filter,setFilter] = useState<Filter>("All work");
   const [activeExperience,setActiveExperience] = useState<number|null>(0);
   const [copyStatus,setCopyStatus] = useState("");
+  const [terminalHovered,setTerminalHovered] = useState(false);
+  const [terminalFocused,setTerminalFocused] = useState(false);
   const {scrollYProgress} = useScroll();
   const progress = useSpring(scrollYProgress,{stiffness:100,damping:30});
-  const animated = !reduced && !paused;
+  const animated = motionMode === "on" || (motionMode === "system" && !reduced);
+  const terminalFloating = animated && !terminalHovered && !terminalFocused;
   const [finePointer, setFinePointer] = useState(false);
   useEffect(() => {
     const query = window.matchMedia("(hover: hover) and (pointer: fine)");
@@ -291,29 +297,38 @@ function App() {
     return () => query.removeEventListener("change", sync);
   }, []);
   useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
+  useEffect(()=>{
+    document.documentElement.dataset.motion = animated ? "on" : "off";
+    document.documentElement.dataset.motionSource = motionMode === "system" ? "system" : "manual";
+  },[animated,motionMode]);
   const scrollTo = (id:string)=>document.getElementById(id)?.scrollIntoView({behavior:animated?"smooth":"instant",block:"start"});
   async function copyEmail() {
     try { await navigator.clipboard.writeText(email); setCopyStatus("Email copied"); }
     catch { setCopyStatus(`Copy manually: ${email}`); }
   }
   const filters:Filter[]=["All work","Web development","Data & ML","Systems"];
-  return <MotionConfig reducedMotion={animated?"user":"always"} transition={spring}>
+  return <MotionPreference.Provider value={animated}><MotionConfig reducedMotion="never" transition={animated?spring:{duration:0}}>
     <CursorHalo enabled={animated && finePointer}/>
     <a className="skip-link" href="#main">Skip to content</a>
-    <motion.div className="scroll-progress" style={{scaleX:reduced?scrollYProgress:progress}} aria-hidden="true"/>
+    <motion.div className="scroll-progress" style={{scaleX:animated?progress:scrollYProgress}} aria-hidden="true"/>
     <header className="site-header">
       <button className="brand" onClick={()=>scrollTo("top")} aria-label="Syed Ali Mustafa Wasti, back to top"><Mark/><span className="brand-name">Syed Ali Mustafa Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
       <nav aria-label="Main navigation">{[["Selected work","work"],["GitHub","github-work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
-      <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setPaused(!paused)} aria-label={paused?"Enable animations":"Pause animations"} title={paused?"Enable animations":"Pause animations"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
+      <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setMotionMode(animated?"off":"on")}
+        aria-label={animated?"Pause animations":"Enable animations"} aria-pressed={animated} data-testid="motion-toggle"
+        title={animated?"Motion on: click to pause":"Motion off: click to enable, including when your device prefers reduced motion"}>
+        {animated?<Pause size={16}/>:<Play size={16}/>}<span>Motion {animated?"on":"off"}</span>
+      </button>
         <button className="icon-button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={`Switch to ${theme==="light"?"dark":"light"} mode`} data-testid="theme-toggle">{theme==="light"?<Moon size={18}/>:<Sun size={18}/>}</button>
         <button className="header-contact" onClick={()=>scrollTo("contact")}>Let's talk <ArrowUpRight size={16}/></button>
       </div>
     </header>
     <main id="main">
       <div className="hero-stage">
+      <div className="hero-atmosphere" aria-hidden="true"><i className="atmosphere-orb orb-one"/><i className="atmosphere-orb orb-two"/></div>
       <div className="hero-aurora" aria-hidden="true" data-testid="aurora-background">
         <Aurora colorStops={theme === "dark" ? ["#527849", "#a6cf8e", "#345b40"] : ["#87aa70", "#b6cc99", "#769674"]}
-          speed={0.55} amplitude={0.85} blend={0.55} lightMode={theme === "light"} paused={!animated}/>
+          speed={1.15} amplitude={1.15} blend={0.45} lightMode={theme === "light"} paused={!animated}/>
       </div>
       <section className="hero wrap" id="top">
         <div className="hero-copy">
@@ -336,7 +351,11 @@ function App() {
           </motion.div>
           <div className="hero-footnote"><MapPin size={15}/> Dubai, UAE <span>•</span> Computing & IT @ RIT Dubai</div>
         </div>
-        <div className="hero-terminal"><Profile animated={animated}/><div className="terminal-note"><Code2 size={15}/><span>Backend-first. Data-minded. Always learning.</span></div></div>
+        <motion.div className="hero-terminal" onPointerEnter={()=>setTerminalHovered(true)} onPointerLeave={()=>setTerminalHovered(false)}
+          onFocusCapture={()=>setTerminalFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setTerminalFocused(false);}}
+          animate={{y:terminalFloating?[0,-8,0]:0}} transition={terminalFloating?{duration:6,repeat:Infinity,ease:"easeInOut"}:{duration:.2,repeat:0}}>
+          <Profile animated={animated}/><div className="terminal-note"><Code2 size={15}/><span>Backend-first. Data-minded. Always learning.</span></div>
+        </motion.div>
       </section>
       </div>
       <div className="impact wrap">
@@ -383,6 +402,6 @@ function App() {
       </div></section>
     </main>
     <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Syed Ali Mustafa Wasti</span><span>React · Motion · Anime.js · React Bits</span><button onClick={()=>scrollTo("top")}>Back to top <ArrowUpRight size={15}/></button></footer>
-  </MotionConfig>;
+  </MotionConfig></MotionPreference.Provider>;
 }
 export default App;

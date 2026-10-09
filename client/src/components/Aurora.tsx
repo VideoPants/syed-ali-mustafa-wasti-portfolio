@@ -167,7 +167,7 @@ export default function Aurora(props: AuroraProps) {
       const height = ctn.offsetHeight;
       renderer.setSize(width, height);
       if (program) {
-        program.uniforms.uResolution.value = [width, height];
+        program.uniforms.uResolution.value = [gl.canvas.width, gl.canvas.height];
       }
     }
     window.addEventListener('resize', resize);
@@ -189,7 +189,7 @@ export default function Aurora(props: AuroraProps) {
         uTime: { value: 0 },
         uAmplitude: { value: amplitude },
         uColorStops: { value: colorStopsArray },
-        uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
+        uResolution: { value: [gl.canvas.width, gl.canvas.height] },
         uBlend: { value: blend },
         uLightMode: { value: lightMode ? 1 : 0 }
       }
