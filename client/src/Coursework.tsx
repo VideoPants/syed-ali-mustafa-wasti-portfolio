@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Search, X } from "lucide-react";
 import courses from "./courses.json";
+import { courseTags } from "./courseTags";
 
 const relevantCodes = new Set([
   "GCIS 124", "ISTE 230", "ISTE 240", "ISTE 340", "ISTE 430",
@@ -18,10 +19,13 @@ const subjectNames: Record<string, string> = {
   "Currently taking (Fall 2026)": "Current studies"
 };
 
-function CourseEntry({ course }: { course: typeof courses[number] }) {
+function CourseEntry({ course, onTagClick }: { course: typeof courses[number]; onTagClick: (tag: string) => void }) {
   const [open, setOpen] = useState(false);
+  const [allTopics, setAllTopics] = useState(false);
   const reduced = useReducedMotion();
   const id = course.code.replace(" ", "-").toLowerCase();
+  const tags = courseTags[course.code];
+  const topics = allTopics ? tags.topics : tags.topics.slice(0, 5);
   return <article className="course-entry" data-testid={`course-${id}`}>
     <div className="course-meta">
       <span className="course-code">{course.code}</span>
@@ -30,7 +34,29 @@ function CourseEntry({ course }: { course: typeof courses[number] }) {
       </span>
     </div>
     <h3>{course.title}</h3>
+    <button className="course-type-tag" onClick={() => onTagClick(tags.type)}
+      aria-label={`Find ${tags.type} courses`} data-testid={`course-type-${id}`}>
+      {tags.type}
+    </button>
     <p className="course-summary">{course.summary}</p>
+    <div className="course-tag-groups">
+      {tags.technologies.length > 0 && <div className="course-tag-group">
+        <span className="course-tag-label">LANGUAGES & TECHNOLOGIES</span>
+        <div className="course-keywords">{tags.technologies.map(tag => <button key={tag} className="technology-tag"
+          onClick={() => onTagClick(tag)} aria-label={`Find courses tagged ${tag}`}>{tag}</button>)}</div>
+      </div>}
+      <div className="course-tag-group">
+        <span className="course-tag-label">TOPICS {course.status === "In progress" ? "IN PROGRESS" : "COVERED"}</span>
+        <div className="course-keywords">{topics.map(tag => <button key={tag} onClick={() => onTagClick(tag)}
+          aria-label={`Find courses tagged ${tag}`}>{tag}</button>)}
+          {tags.topics.length > 5 && <button className="more-topics" onClick={() => setAllTopics(!allTopics)}
+            aria-expanded={allTopics} aria-label={`${allTopics ? "Show fewer" : "Show all"} topics for ${course.code}`}
+            data-testid={`course-topics-${id}`}>
+            {allTopics ? "Fewer topics" : `+${tags.topics.length - 5} topics`}
+          </button>}
+        </div>
+      </div>
+    </div>
     <div className="course-entry-bottom">
       <span>{subjectNames[course.group]}</span>
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={`description-${id}`}
@@ -58,6 +84,7 @@ export default function Coursework() {
   const [scope, setScope] = useState<Scope>("Relevant");
   const [query, setQuery] = useState("");
   const [subject, setSubject] = useState("All subjects");
+  const [tagFilter, setTagFilter] = useState("");
   const reduced = useReducedMotion();
   const counts: Record<Scope, number> = {
     "Relevant": courses.filter(c => relevantCodes.has(c.code)).length,
@@ -69,10 +96,17 @@ export default function Coursework() {
     const inScope = scope === "All courses" || (scope === "Relevant"
       ? relevantCodes.has(course.code) : course.status === scope);
     const inSubject = subject === "All subjects" || course.group === subject;
-    const text = `${course.code} ${course.title} ${course.summary} ${course.description}`.toLowerCase();
-    return inScope && inSubject && text.includes(query.trim().toLowerCase());
+    const tags = courseTags[course.code];
+    const keywords = [tags.type, ...tags.technologies, ...tags.topics];
+    const text = `${course.code} ${course.title} ${course.summary} ${course.description} ${keywords.join(" ")}`.toLowerCase();
+    const inSearch = query.trim().toLowerCase().split(/\s+/).every(term => text.includes(term));
+    const inTag = !tagFilter || keywords.includes(tagFilter);
+    return inScope && inSubject && inSearch && inTag;
   });
-  const reset = () => { setQuery(""); setSubject("All subjects"); setScope("All courses"); };
+  const reset = () => { setQuery(""); setSubject("All subjects"); setScope("All courses"); setTagFilter(""); };
+  const selectTag = (tag: string) => {
+    setTagFilter(tag); setQuery(""); setSubject("All subjects"); setScope("All courses");
+  };
   return <section id="coursework" className="coursework-section wrap" aria-labelledby="coursework-title">
     <div className="section-heading">
       <div><span className="section-label">04 / COURSEWORK</span>
@@ -93,8 +127,8 @@ export default function Coursework() {
       </div>
       <div className="course-search-row">
         <div className="course-search"><Search size={17} aria-hidden="true"/>
-          <label htmlFor="course-search" className="sr-only">Search courses by code, title, or topic</label>
-          <input id="course-search" type="search" value={query} placeholder="Search code, title, or topic..."
+          <label htmlFor="course-search" className="sr-only">Search courses by code, title, language, or topic</label>
+          <input id="course-search" type="search" value={query} placeholder="Search code, language, technology, or topic..."
             data-testid="course-search" onChange={e => {
               setQuery(e.target.value);
               if (scope === "Relevant" && e.target.value.trim()) setScope("All courses");
@@ -111,6 +145,12 @@ export default function Coursework() {
           </select>
         </div>
       </div>
+      <div className="course-tag-help"><span>Click any course tag to explore related courses.</span>
+        {tagFilter && <button className="active-topic-filter" onClick={() => setTagFilter("")}
+          data-testid="course-tag-clear" aria-label={`Clear tag filter ${tagFilter}`}>
+          {tagFilter}<X size={14}/>
+        </button>}
+      </div>
     </div>
     <div className="course-results-line"><p role="status" aria-live="polite" data-testid="course-results">
       {visible.length} {visible.length === 1 ? "course" : "courses"} shown{scope === "Relevant" ? " · selected for backend, data & systems" : ""}
@@ -118,7 +158,7 @@ export default function Coursework() {
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={`${scope}-${subject}`} initial={{opacity:.5}} animate={{opacity:1}}
         exit={{opacity:.5}} transition={{duration:reduced?0:.15}} className="course-list">
-        {visible.length ? visible.map(course => <CourseEntry course={course} key={course.code}/>)
+        {visible.length ? visible.map(course => <CourseEntry course={course} key={course.code} onTagClick={selectTag}/>)
           : <div className="course-empty"><h3>No courses match these filters.</h3><p>Try a broader topic or view the full course list.</p><button onClick={reset} data-testid="courses-reset">Show all 32 courses <X size={15}/></button></div>}
       </motion.div>
     </AnimatePresence>
