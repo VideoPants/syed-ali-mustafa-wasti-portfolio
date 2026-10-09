@@ -1,21 +1,27 @@
 # Vercel production deployment
 
-The approved portfolio was deployed through the connected Vercel CLI on 9 October 2026. It is a static deployment of the tested build, not a Git-integrated source deployment.
+The approved portfolio was initially deployed as a static bundle through the connected Vercel CLI on 9 October 2026. The same project is now connected to its private GitHub source repository for automated source builds.
 
 - **Project:** `syed-ali-mustafa-wasti-portfolio`
 - **Connected scope:** `personal-4b51`
 - **Production alias:** https://syed-ali-mustafa-wasti-portfolio.vercel.app
-- **Deployment ID:** `dpl_7HFS78rwbb2kNxKoWDviU2kq6Ed2`
-- **Deployment URL:** https://syed-ali-mustafa-wasti-portfolio-cvs66re8w-personal-4b51.vercel.app
-- **Dashboard:** https://vercel.com/personal-4b51/syed-ali-mustafa-wasti-portfolio/7HFS78rwbb2kNxKoWDviU2kq6Ed2
-- **Verified final status:** Ready, production.
-- **Deployed local directory:** `/home/user/workspace/ali-portfolio/dist/public`
+- **Project ID:** `prj_Kyqr3A7mwjymbQs7U3TgcnnLSWmX`
+- **GitHub source:** https://github.com/VideoPants/syed-ali-mustafa-wasti-portfolio
+- **Repository visibility:** Private.
+- **Production branch:** `main`.
+- **Git deployment creation:** Enabled.
+- **Initial manual deployment ID:** `dpl_7HFS78rwbb2kNxKoWDviU2kq6Ed2`
+- **Initial deployment dashboard:** https://vercel.com/personal-4b51/syed-ali-mustafa-wasti-portfolio/7HFS78rwbb2kNxKoWDviU2kq6Ed2
+- **Source directory:** `/home/user/workspace/ali-portfolio`
+- **Vite build output:** `dist/public`.
 
 ## Future updates
 
-Run `npm run build` in the source project. Vite clears the output directory, so the output directory's `.vercel/project.json` link may need to be restored by linking it explicitly to the existing project and scope above. Never create a replacement project or link to an unrelated project. Deployment commands must use a fresh Vercel connector credential context and must be followed by a separate status verification.
+Run `npm ci`, `npm run check`, and `npm run build` in the source project before pushing changes. Push approved changes to `main` to trigger a production build from GitHub. Vercel's project settings and the tracked `vercel.json` specify the Vite framework, `npm ci` install command, `npm run build`, and `dist/public` output directory. Other branches and pull requests use the project's preview-deployment behavior.
 
-The publication includes only built HTML, JavaScript, CSS, logos, and the supplied CV PDF. Source code, review checkouts, and private-repository material were not uploaded. No server, runtime secrets, or external connector dependencies are needed by the portfolio.
+The root source directory is associated with the existing Vercel project through an ignored `.vercel/project.json`. Never create a replacement project or link to an unrelated project. Direct Vercel CLI commands must use fresh connector credentials, and deployment completion must be verified separately.
+
+The private repository contains portfolio source, its development history, configuration, documentation, supplied logos, and CV. Build output, dependencies, environment files, and local Vercel metadata are ignored. Public web serving includes built HTML, JavaScript, CSS, logos, and the supplied CV PDF. Review checkouts and private GitHub repository code are not part of this source repository. No runtime secrets, backend server, or external connector dependencies are required.
 
 ## Public-site verification
 
