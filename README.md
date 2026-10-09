@@ -2,7 +2,7 @@
 
 A React portfolio rebuilt from the supplied CV. Uses Vite, Motion for React, and Lucide icons. The right-side profile terminal, case studies, education, experience, skills, and contact links are all backed by CV content.
 
-Brand assets are the user's supplied SAMW logos, preserved as SVG vectors in `public/brand/`. Desktop headers use the full lockup; compact headers use the supplied symbol beside the full name. Both swap between the original light and dark variants on theme change, as does the favicon. The legacy standalone logo and favicon paths also contain the supplied light symbol, replacing the former custom mark.
+Brand assets are the user's supplied SAMW logos, preserved as SVG vectors in `public/brand/`. The header uses the supplied standalone symbol on desktop and mobile, with “Syed Ali Mustafa Wasti” beside it as ordinary website text rather than lettering embedded in the logo image. The full lockup and its embedded name/tagline are not displayed. The symbol swaps between the original light and dark variants on theme change, as does the favicon. The button retains a screen-reader label and back-to-top behavior. The legacy standalone logo and favicon paths also contain the supplied light symbol, replacing the former custom mark.
 
 ## Motion visibility and controls
 

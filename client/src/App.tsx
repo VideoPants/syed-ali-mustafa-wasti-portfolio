@@ -96,12 +96,9 @@ const experiences = [
 
 function BrandLogo({ theme }: { theme: string }) {
   return <>
-    <img className="brand-lockup" src={`./brand/logo-lockup-${theme}.svg`} width="2282" height="512"
-      alt="Syed Ali Mustafa Wasti · Computing & IT, VR, Web, Data"/>
-    <span className="brand-compact">
-      <img className="brand-logo" src={`./brand/logo-mark-${theme}.svg`} width="512" height="512" alt=""/>
-      <span className="brand-name">Syed Ali Mustafa Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span>
-    </span>
+    <img className="brand-logo" src={`./brand/logo-mark-${theme}.svg`}
+      width="512" height="512" alt="" data-testid="brand-logo"/>
+    <span className="brand-name">Syed Ali Mustafa Wasti</span>
   </>;
 }
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
