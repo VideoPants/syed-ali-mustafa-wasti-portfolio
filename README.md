@@ -75,3 +75,7 @@ All nine public authored PRs found in the GitHub review are listed with verified
 Repository descriptions were checked against source code, including the vaguely named academic exercises. Tutorial, collaborative, port, and early prototype scope is documented in source notes. Performance figures originate from the supplied CV and were not independently benchmarked. The GPU analysis code targets a stock index; EcoTrack's carbon service migrated to Climatiq; myRIT includes an Express/SQLite backend with simulated login.
 
 The visitor-facing portfolio omits review methodology, source-provenance disclaimers, and repository context panels at the owner's request. Project details focus on implementation, while repository kinds, contribution authorship and status, course completion status, and upstream credit in the Linux-port summary remain intact. Review documentation and source notes are retained here for maintenance rather than displayed on the website.
+
+## Mobile project layout
+
+Below 850px, the airport operations graphic uses content-driven height so wrapped function rows, including SCALE, remain inside its surface. The contribution-navigation action occupies a separate flex row with explicit spacing and no inherited top margin. Desktop project layouts are unchanged.
