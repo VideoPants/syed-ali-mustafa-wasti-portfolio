@@ -6,7 +6,9 @@ Brand assets are the user's supplied SAMW logos, preserved as SVG vectors in `pu
 
 ## Motion visibility and controls
 
-The motion toggle has explicit automatic/on/off policy. Automatic mode respects the device's reduced-motion preference; clicking Enable animations explicitly opts into motion even when that preference is enabled. The app-level MotionPreference context controls effects and transition durations. MotionConfig uses `never` because device preference is already handled by that explicit app policy, avoiding stale visual-element reduced-motion decisions when the toggle changes. The toggle shows its effective state rather than a misleading pause icon.
+Motion starts on by default on every fresh load, as requested by the portfolio owner, including when the device prefers reduced motion. The clearly labeled header toggle lets visitors pause or re-enable it at any time. The app-level MotionPreference context controls effects and transition durations. MotionConfig uses `never` because motion is governed by that explicit app control, avoiding stale visual-element reduced-motion decisions when the toggle changes. The toggle shows its effective state rather than a misleading pause icon.
+
+The `stack.json` terminal tab uses the structured snapshot in `client/src/stackData.ts`, grouping CV technologies, reviewed public-code contributions, and tools used in this portfolio into 15 fields. It includes enterprise AI/data workflows, Linux desktop integrations, desktop Java, infrastructure, security, animation libraries, and deployment tooling. The terminal has a stable-height, keyboard-scrollable code panel, responsive line wrapping, and dynamic line numbers. These are technology categories, not inferred proficiency ratings.
 
 The React Bits Aurora shader uses physical canvas dimensions for `gl_FragCoord` normalization, including capped DPR scaling. A more visible aurora and CSS atmospheric drift appear in both themes; the CSS layer also supplies moving fallback visuals without WebGL. Motion drives the cursor ring and terminal float; the terminal settles when hovered or keyboard-focused. Cursor decoration remains desktop/fine-pointer only and does not replace the native cursor. Pause stops the procedural background and atmospheric loops, hides the cursor decoration, and reduces interface transitions. Anime.js counters and terminal-line effects use the same effective motion state.
 
@@ -44,7 +46,7 @@ The implementation adapts documented Motion patterns rather than copied propriet
 - Shared terminal-tab and project-filter indicators: `layoutId`, following https://motion.dev/docs/react-layout-animations
 - Project filtering: `layout`, `AnimatePresence`, and `mode="popLayout"`, with forwarded DOM refs.
 - Code-tab crossfades and expanding case-study/experience content: `AnimatePresence`, following https://motion.dev/docs/react-animate-presence
-- Entrance animations, chart illustration reveals, button hover/press feedback, and reduced-motion handling through `MotionConfig` and `useReducedMotion`.
+- Entrance animations, chart illustration reveals, button hover/press feedback, and explicit motion control through `MotionConfig` and `MotionPreference`.
 
 ## Anime.js and React Bits
 
@@ -53,7 +55,7 @@ The implementation adapts documented Motion patterns rather than copied propriet
 - React Bits BlurText headline reveal: https://reactbits.dev/text-animations/blur-text
 - React Bits Magnet on the primary CTA: https://reactbits.dev/animations/magnet
 - Official TypeScript/CSS component sources were imported from React Bits' registry at https://reactbits.dev/r/Aurora-TS-CSS.json, https://reactbits.dev/r/BlurText-TS-CSS.json, and https://reactbits.dev/r/Magnet-TS-CSS.json.
-- The optional desktop cursor halo uses Motion values and springs. It retains the normal cursor and is disabled for touch devices, reduced-motion settings, and the animation pause control.
+- The optional desktop cursor halo uses Motion values and springs. It retains the normal cursor and is disabled for touch devices and the animation pause control.
 
 The animated feature graphic is explicitly illustrative. All stated achievements are CV-reported, not independently verified benchmarks. Interface previews show feature concepts, not screenshots of deployed projects.
 

@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence, LayoutGroup, MotionConfig, motion,
-  useReducedMotion, useScroll, useSpring, useMotionValue, useInView
+  useScroll, useSpring, useMotionValue, useInView
 } from "motion/react";
 import { animate, stagger } from "animejs";
 import Aurora from "./components/Aurora";
@@ -9,6 +9,7 @@ import BlurText from "./components/BlurText";
 import Magnet from "./components/Magnet";
 import Coursework from "./Coursework";
 import GitHubWork from "./GitHubWork";
+import { stackData } from "./stackData";
 import { MotionPreference, useMotionEnabled } from "./MotionPreference";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, Database,
@@ -169,6 +170,9 @@ function Profile({ animated }: { animated: boolean }) {
   const [tab, setTab] = useState("profile.json");
   const codeRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    codeRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [tab]);
+  useEffect(() => {
     if (!animated || !codeRef.current) return;
     const animation = animate(codeRef.current.querySelectorAll(".code-row"), {
       opacity: [0.2, 1], filter: ["blur(2px)", "blur(0px)"],
@@ -185,11 +189,7 @@ function Profile({ animated }: { animated: boolean }) {
     ["name", '"Syed Ali Mustafa Wasti"'], ["based_in", '"Dubai, UAE"'],
     ["focus", '["Backend", "Data", "AI"]'], ["education", '"BSc CIT · RIT Dubai"'],
     ["status", '"Seeking an internship"']
-  ] : [
-    ["languages", '["Java", "Python", "SQL"]'], ["frontend", '["React 19", "JavaScript"]'],
-    ["backend", '["Spring Boot", "FastAPI"]'], ["data", '["Snowflake", "SAP", "MariaDB"]'],
-    ["security", '["JWT", "RBAC", "SSL/TLS"]']
-  ];
+  ] : Object.entries(stackData).map(([key, values]) => [key, JSON.stringify(values).replace(/",/g, '", ')]);
   return <motion.aside className="profile-window" aria-label="Developer profile terminal"
     data-testid="profile-terminal" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
     transition={animated ? { ...spring, delay: 0.2 } : { duration: 0 }}>
@@ -210,14 +210,15 @@ function Profile({ animated }: { animated: boolean }) {
         {tab === t && <motion.span layoutId="terminal-tab" className="tab-line" transition={spring}/>}
       </button>)}
     </div>
-    <div ref={codeRef} className="code-area" id="terminal-panel" role="tabpanel" aria-labelledby={`terminal-${tab}`}>
+    <div className="terminal-file-info"><span>{tab === "stack.json" ? "CV + GitHub + portfolio" : "Developer snapshot"}</span><span>{data.length} fields · scroll to explore</span></div>
+    <div ref={codeRef} className="code-area" id="terminal-panel" role="tabpanel" tabIndex={0} aria-labelledby={`terminal-${tab}`}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           <div className="code-row"><span className="line-number">1</span><code>{"{"}</code></div>
           {data.map(([key, value], i) => <div className="code-row" key={key}><span className="line-number">{i+2}</span>
             <code>  <span className="code-key">"{key}"</span>: <span className="code-value">{value}</span>{i < data.length-1 ? "," : ""}</code>
           </div>)}
-          <div className="code-row"><span className="line-number">7</span><code>{"}"}</code></div>
+          <div className="code-row"><span className="line-number">{data.length + 2}</span><code>{"}"}</code></div>
         </motion.div>
       </AnimatePresence>
     </div>
@@ -276,9 +277,8 @@ const ProjectCard = forwardRef<HTMLElement, { project: typeof projects[number] }
   </motion.article>;
 });
 function App() {
-  const reduced = useReducedMotion();
   const [theme,setTheme] = useState(()=>window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  const [motionMode,setMotionMode] = useState<"system"|"on"|"off">("system");
+  const [motionMode,setMotionMode] = useState<"on"|"off">("on");
   const [filter,setFilter] = useState<Filter>("All work");
   const [activeExperience,setActiveExperience] = useState<number|null>(0);
   const [copyStatus,setCopyStatus] = useState("");
@@ -286,7 +286,7 @@ function App() {
   const [terminalFocused,setTerminalFocused] = useState(false);
   const {scrollYProgress} = useScroll();
   const progress = useSpring(scrollYProgress,{stiffness:100,damping:30});
-  const animated = motionMode === "on" || (motionMode === "system" && !reduced);
+  const animated = motionMode === "on";
   const terminalFloating = animated && !terminalHovered && !terminalFocused;
   const [finePointer, setFinePointer] = useState(false);
   useEffect(() => {
@@ -301,7 +301,7 @@ function App() {
   },[theme]);
   useEffect(()=>{
     document.documentElement.dataset.motion = animated ? "on" : "off";
-    document.documentElement.dataset.motionSource = motionMode === "system" ? "system" : "manual";
+    document.documentElement.dataset.motionSource = "portfolio-control";
   },[animated,motionMode]);
   const scrollTo = (id:string)=>document.getElementById(id)?.scrollIntoView({behavior:animated?"smooth":"instant",block:"start"});
   async function copyEmail() {
