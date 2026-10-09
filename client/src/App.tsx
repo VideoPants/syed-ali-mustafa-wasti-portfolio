@@ -92,7 +92,7 @@ const experiences = [
 ];
 
 function Mark() {
-  return <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-label="Ali Wasti monogram">
+  return <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-label="Syed Ali Mustafa Wasti monogram">
     <rect width="40" height="40" rx="10" fill="currentColor" />
     <path className="mark-stroke" d="m8 27 8-15 8 15m-13-5h10m2-10 5 15 5-15" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>;
@@ -297,7 +297,7 @@ function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <motion.div className="scroll-progress" style={{scaleX:reduced?scrollYProgress:progress}} aria-hidden="true"/>
     <header className="site-header">
-      <button className="brand" onClick={()=>scrollTo("top")} aria-label="Back to top"><Mark/><span>Ali Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
+      <button className="brand" onClick={()=>scrollTo("top")} aria-label="Syed Ali Mustafa Wasti, back to top"><Mark/><span className="brand-name">Syed Ali Mustafa Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
       <nav aria-label="Main navigation">{[["Selected work","work"],["GitHub","github-work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
       <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setPaused(!paused)} aria-label={paused?"Enable animations":"Pause animations"} title={paused?"Enable animations":"Pause animations"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
         <button className="icon-button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={`Switch to ${theme==="light"?"dark":"light"} mode`} data-testid="theme-toggle">{theme==="light"?<Moon size={18}/>:<Sun size={18}/>}</button>

@@ -1,4 +1,4 @@
-# Ali Wasti Portfolio
+# Syed Ali Mustafa Wasti Portfolio
 
 A React portfolio rebuilt from the supplied CV. Uses Vite, Motion for React, and Lucide icons. The right-side profile terminal, case studies, education, experience, skills, and contact links are all backed by CV content.
 
