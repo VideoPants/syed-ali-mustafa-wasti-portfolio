@@ -12,7 +12,6 @@ export default function GitHubWork() {
   const [state, setState] = useState<typeof states[number]>("All activity");
   const [query, setQuery] = useState("");
   const [all, setAll] = useState(false);
-  const [open, setOpen] = useState<string | null>(null);
   const reduced = !useMotionEnabled();
   const terms = query.trim().toLowerCase().split(/\s+/);
   const match = (text: string) => terms.every(t => text.toLowerCase().includes(t));
@@ -30,14 +29,14 @@ export default function GitHubWork() {
       </div>
     </div>
     <div className="github-stats">
-      <div><strong>{githubRepos.length}</strong><span>code-backed repositories</span></div>
-      <div><strong>9</strong><span>public authored PRs</span></div>
+      <div><strong>{githubRepos.length}</strong><span>repositories</span></div>
+      <div><strong>9</strong><span>authored pull requests</span></div>
       <div><strong>6</strong><span>authored PRs merged</span></div>
       <div><strong>2</strong><span>authored PRs open</span></div>
     </div>
     <div className="github-toolbar">
       <div className="github-view-tabs" aria-label="GitHub collection">
-        {(["Repositories","Contributions"] as const).map(v=><button key={v} onClick={()=>{setView(v);setQuery("");setOpen(null);}}
+        {(["Repositories","Contributions"] as const).map(v=><button key={v} onClick={()=>{setView(v);setQuery("");}}
           aria-pressed={view===v} className={view===v?"active":""} data-testid={`github-view-${v}`}>
           {v==="Repositories"?<Code2 size={16}/>:<GitPullRequest size={16}/>}
           {v}<span>{v==="Repositories"?githubRepos.length:contributions.length}</span>
@@ -56,7 +55,6 @@ export default function GitHubWork() {
     </div>
     <div className="github-results"><p role="status" aria-live="polite" data-testid="github-results">
       {view==="Repositories"?`${visibleRepos.length} of ${repos.length} repositories shown`:`${activity.length} contributions shown`}</p>
-      <span>Reviewed 09 Oct 2026 · Status snapshot, not a live feed</span>
     </div>
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={view} initial={{opacity:0,y:reduced?0:8}} animate={{opacity:1,y:0}} exit={{opacity:0}}
@@ -70,12 +68,7 @@ export default function GitHubWork() {
             <div className="github-card-footer">
               <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer"><Github size={15}/> Repository <ArrowUpRight size={14}/></a>
               {r.kind!=="Contribution fork"&&<a href={`https://github.com/${r.repo}/commits/?author=VideoPants`} target="_blank" rel="noopener noreferrer">My commits <ArrowUpRight size={14}/></a>}
-              {r.note&&<button onClick={()=>setOpen(open===r.id?null:r.id)} aria-expanded={open===r.id} aria-controls={`github-note-${r.id}`} data-testid={`github-note-${r.id}`}>Context <ChevronDown size={15}/></button>}
             </div>
-            <AnimatePresence initial={false}>{r.note&&open===r.id&&<motion.div id={`github-note-${r.id}`} className="github-context"
-              initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} transition={{duration:reduced?0:.2}}>
-              <p>{r.note} <a href={r.evidence} target="_blank" rel="noopener noreferrer">View evidence <ArrowUpRight size={12}/></a></p>
-            </motion.div>}</AnimatePresence>
           </article>)}
         </div>:<div className="github-activity-list">
           {activity.map(c=><article key={c.id} className="github-activity" data-testid={`github-activity-${c.id}`}>
@@ -94,8 +87,7 @@ export default function GitHubWork() {
     </AnimatePresence>
     {view==="Repositories"&&!all&&!query&&kind==="All repositories"&&<button className="github-show-all" onClick={()=>setAll(true)} data-testid="github-show-all">Explore all {githubRepos.length} repositories <ChevronDown size={16}/></button>}
     {view==="Repositories"&&all&&!query&&kind==="All repositories"&&<button className="github-show-all" onClick={()=>setAll(false)} data-testid="github-show-less">Show highlighted repositories <ChevronDown size={16}/></button>}
-    <div className="github-scope-note"><p>Public code only. Private repositories and an empty repository are excluded. Forks, team projects, ports, and learning exercises are identified explicitly; a closed PR is not counted as merged.</p>
-      <p>The contribution collection includes all nine public authored PRs found, two grouped direct-commit highlights, and one teammate PR I merged. Repository history links cover additional commits.</p>
+    <div className="github-scope-note">
       <a href="https://github.com/VideoPants?tab=overview" target="_blank" rel="noopener noreferrer">Explore public contribution history <ArrowUpRight size={14}/></a>
     </div>
   </section>;

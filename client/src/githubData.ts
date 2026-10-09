@@ -171,6 +171,6 @@ export const contributions: Contribution[] = [
     summary:"Created API-service and React-hook layers for the three data sources, separating fetching concerns from interface components.",
     url:"https://github.com/Vyshnav-Ramesh/ecotrack/pull/3",tags:["APIs","React hooks","Services"] },
   { id:"eco-1",repo:"Vyshnav-Ramesh/ecotrack",title:"Set up environment-file exclusions and service structure",original:"API Key Integration",kind:"Authored PR",state:"Merged",date:"Nov 2025",
-    summary:"Added environment-file exclusions to gitignore and established carbon, energy, and weather service files; no credentials are reproduced in this portfolio.",
+    summary:"Added environment-file exclusions to gitignore and established carbon, energy, and weather service files.",
     url:"https://github.com/Vyshnav-Ramesh/ecotrack/pull/1",tags:["Configuration","Git hygiene","Services"] }
 ];

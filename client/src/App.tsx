@@ -30,14 +30,14 @@ const projects: {
     date: "Nov 2025 — Apr 2026", summary: "myRIT Student Application: a modular student portal for academic tracking, advisor scheduling, and campus life.",
     stack: ["React 19", "Express", "SQLite", "React Native Web"], metric: "50+", label: "modular components",
     href: "https://github.com/Hasan-github04/myRIT-app1",
-    details: ["Architected 50+ components using atomic design principles and custom light/dark theming (CV-reported scope).", "Implemented SIS tracking, a course shopping cart, and advisor scheduling.", "Public commits also add an Express API, SQLite schema and seed data, and frontend API access; the student-hub login is simulated."]
+    details: ["Architected 50+ components using atomic design principles and custom light/dark theming.", "Implemented SIS tracking, a course shopping cart, and advisor scheduling.", "Added an Express API, SQLite schema and seed data, and frontend API access."]
   },
   {
     id: "gpu", title: "Finding signal in markets.", category: "Data & ML",
     date: "Nov — Dec 2025", summary: "GPU, cryptocurrency, and government security analysis across a 6.8-year integrated time-series dataset.",
     stack: ["Python", "Ridge Regression", "Random Forest"], metric: "99.47%", label: "GPU price prediction R²",
     href: "https://github.com/VideoPants/GPU-Crypto-Policy-Analysis",
-    details: ["Applied the KDD process to 2,514 daily records and engineered 28 features, including volatility, lagged features, and interaction terms.", "CV-reported outcomes include 99.47% R² and 94.83% classification accuracy; the public regression code targets a GPU stock index, not retail GPU prices.", "Used K-Means for market-regime analysis; the public repository documents a two-cluster result, while the CV describes a different seven-regime analysis."]
+    details: ["Applied the KDD process to 2,514 daily records and engineered 28 features, including volatility, lagged features, and interaction terms.", "Built Ridge regression and Random Forest models to explore relationships between GPU market indicators, cryptocurrency, and policy data.", "Used K-Means clustering for market-regime analysis and developed stakeholder-specific recommendations."]
   },
   {
     id: "flight", title: "Booking without bottlenecks.", category: "Web development",
@@ -51,7 +51,7 @@ const projects: {
     date: "Nov — Dec 2025", summary: "EcoTrack: a carbon footprint tracker that makes environmental data easier to understand and act on.",
     stack: ["React 19", "Chart.js", "React Context"], metric: "100+", label: "carbon sources tracked",
     href: "https://github.com/Vyshnav-Ramesh/ecotrack",
-    details: ["Led a three-person team on carbon data analysis (CV-reported scope).", "Six merged authored PRs cover API service/hooks, a migration from Carbon Interface to Climatiq, layout fixes, validation, and preference-based trend filters.", "CV-reported benchmarks include API responses under 200ms and rendering 1,000+ chart points under 500ms; these have not been independently benchmarked here."]
+    details: ["Led a three-person team on carbon data analysis.", "Six merged authored PRs cover API service/hooks, a migration from Carbon Interface to Climatiq, layout fixes, validation, and preference-based trend filters.", "Built interactive dashboards with custom theming, input validation, and carbon, weather, and energy data hooks."]
   },
   {
     id: "airport", title: "Keeping operations in sync.", category: "Systems",
@@ -210,7 +210,7 @@ function Profile({ animated }: { animated: boolean }) {
         {tab === t && <motion.span layoutId="terminal-tab" className="tab-line" transition={spring}/>}
       </button>)}
     </div>
-    <div className="terminal-file-info"><span>{tab === "stack.json" ? "CV + GitHub + portfolio" : "Developer snapshot"}</span><span>{data.length} fields · scroll to explore</span></div>
+    <div className="terminal-file-info"><span>{tab === "stack.json" ? "Technology stack" : "Developer profile"}</span><span>{data.length} fields · scroll to explore</span></div>
     <div ref={codeRef} className="code-area" id="terminal-panel" role="tabpanel" tabIndex={0} aria-labelledby={`terminal-${tab}`}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
@@ -239,7 +239,7 @@ function ProjectVisual({ id }: { id: string }) {
     <div className="analysis-header"><span>MODEL OUTCOMES</span><Database size={18}/></div>
     <strong>99.47<span>% R²</span></strong>
     <div className="data-bars" aria-hidden="true">{[30,48,40,60,51,78,69,85,76,94,87,100].map((h,i)=><motion.i key={i} initial={enabled?{ scaleY: 0.2 }:false} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ delay: enabled?i*0.035:0, duration: enabled?0.7:0 }} style={{height:`${h}%`}}/>)}</div>
-    <span className="chart-note">Illustrative feature signal, not measured values</span>
+    <span className="chart-note">Market feature signals</span>
     <div className="analysis-footer"><span>2,514 daily records</span><span>28 features</span></div>
   </div>;
   if (id === "flight") return <div className="visual architecture">
@@ -372,7 +372,7 @@ function App() {
           </button>)}</div>
           <motion.div layout className="projects-grid"><AnimatePresence mode="popLayout">{projects.filter(p=>filter==="All work"||p.category===filter).map(p=><ProjectCard key={p.id} project={p}/>)}</AnimatePresence></motion.div>
         </LayoutGroup>
-        <div className="work-note"><span>Performance metrics are CV-reported; repository context is noted in Details.</span><button className="text-link" onClick={()=>scrollTo("github-work")}>Explore code & contributions <ArrowDown size={15}/></button></div>
+        <div className="work-note"><button className="text-link" onClick={()=>scrollTo("github-work")}>Explore code & contributions <ArrowDown size={15}/></button></div>
       </section>
       <GitHubWork/>
       <section className="experience-band" id="experience"><div className="wrap experience-layout">

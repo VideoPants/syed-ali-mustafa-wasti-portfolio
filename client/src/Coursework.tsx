@@ -74,7 +74,6 @@ function CourseEntry({ course, onTagClick }: { course: typeof courses[number]; o
         initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }}
         exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : .25 }}>
         <div><span className="course-description-label">CATALOG DESCRIPTION</span><p>{course.description}</p>
-          {course.code === "NSSA 102" && <p className="course-catalog-note">The original title and description are retained as taken. The current catalog retitles this course “Artificial Intelligence & Contemporary Computing”.</p>}
         </div>
       </motion.div>}
     </AnimatePresence>
@@ -163,9 +162,8 @@ export default function Coursework() {
           : <div className="course-empty"><h3>No courses match these filters.</h3><p>Try a broader topic or view the full course list.</p><button onClick={reset} data-testid="courses-reset">Show all 32 courses <X size={15}/></button></div>}
       </motion.div>
     </AnimatePresence>
-    <div className="coursework-footer">
-      <p>Catalog descriptions are reproduced from the supplied RIT course list. In-progress courses are kept separate from completed coursework.</p>
-      {scope === "Relevant" && <button onClick={() => setScope("All courses")} data-testid="courses-show-all">Explore all 32 courses <ChevronDown size={16}/></button>}
-    </div>
+    {scope === "Relevant" && <div className="coursework-footer">
+      <button onClick={() => setScope("All courses")} data-testid="courses-show-all">Explore all 32 courses <ChevronDown size={16}/></button>
+    </div>}
   </section>;
 }
