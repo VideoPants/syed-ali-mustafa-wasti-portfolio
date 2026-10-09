@@ -1,8 +1,12 @@
-import { forwardRef, useEffect, useState, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   AnimatePresence, LayoutGroup, MotionConfig, motion,
-  useReducedMotion, useScroll, useSpring
+  useReducedMotion, useScroll, useSpring, useMotionValue, useInView
 } from "motion/react";
+import { animate, stagger } from "animejs";
+import Aurora from "./components/Aurora";
+import BlurText from "./components/BlurText";
+import Magnet from "./components/Magnet";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, Database,
   Github, Linkedin, Mail, Moon, Sun, Pause, Play, MapPin, Code2, Terminal
@@ -100,8 +104,76 @@ function Reveal({ children, className = "" }: { children: ReactNode; className?:
 function ExtLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return <a href={href} className={className} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
+function CursorHalo({ enabled }: { enabled: boolean }) {
+  const x = useMotionValue(-100), y = useMotionValue(-100);
+  const smoothX = useSpring(x, { stiffness: 380, damping: 32 });
+  const smoothY = useSpring(y, { stiffness: 380, damping: 32 });
+  const [active, setActive] = useState(false);
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    if (!enabled || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setVisible(false);
+      return;
+    }
+    const move = (e: PointerEvent) => {
+      x.set(e.clientX - 16); y.set(e.clientY - 16);
+      setVisible(true);
+      setActive(!!(e.target as Element)?.closest("button,a"));
+    };
+    const leave = () => setVisible(false);
+    window.addEventListener("pointermove", move);
+    document.documentElement.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+    };
+  }, [enabled, x, y]);
+  return <motion.div aria-hidden="true" className="cursor-halo" data-testid="cursor-halo"
+    style={{ x: smoothX, y: smoothY }}
+    animate={{ opacity: enabled && visible ? 1 : 0, scale: active ? 1.65 : 1 }}
+    transition={{ type: "spring", stiffness: 300, damping: 25 }}/>;
+}
+function CountUp({ value, animated }: { value: string; animated: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref, { once: true, amount: 0.6 });
+  const started = useRef(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    if (!animated) { ref.current.textContent = value; return; }
+    if (!visible || started.current) return;
+    started.current = true;
+    const numeric = parseFloat(value.replace(/[^0-9.]/g, ""));
+    const state = { value: 0 };
+    const animation = animate(state, {
+      value: numeric, duration: 1250, ease: "outExpo",
+      onUpdate: () => {
+        if (ref.current) ref.current.textContent = value.replace(/[0-9.]+/, Math.round(state.value).toString());
+      },
+      onComplete: () => { if (ref.current) ref.current.textContent = value; }
+    });
+    return () => {
+      animation.cancel();
+      if (ref.current) ref.current.textContent = value;
+    };
+  }, [animated, visible, value]);
+  return <strong ref={ref} aria-label={value} data-final={value}>{value}</strong>;
+}
 function Profile({ animated }: { animated: boolean }) {
   const [tab, setTab] = useState("profile.json");
+  const codeRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!animated || !codeRef.current) return;
+    const animation = animate(codeRef.current.querySelectorAll(".code-row"), {
+      opacity: [0.2, 1], filter: ["blur(2px)", "blur(0px)"],
+      delay: stagger(65), duration: 550, ease: "outQuad"
+    });
+    return () => {
+      animation.cancel();
+      codeRef.current?.querySelectorAll<HTMLElement>(".code-row").forEach(row => {
+        row.style.opacity = "1"; row.style.filter = "none";
+      });
+    };
+  }, [tab, animated]);
   const data = tab === "profile.json" ? [
     ["name", '"Syed Ali Mustafa Wasti"'], ["based_in", '"Dubai, UAE"'],
     ["focus", '["Backend", "Data", "AI"]'], ["education", '"BSc CIT · RIT Dubai"'],
@@ -131,7 +203,7 @@ function Profile({ animated }: { animated: boolean }) {
         {tab === t && <motion.span layoutId="terminal-tab" className="tab-line" transition={spring}/>}
       </button>)}
     </div>
-    <div className="code-area" id="terminal-panel" role="tabpanel" aria-labelledby={`terminal-${tab}`}>
+    <div ref={codeRef} className="code-area" id="terminal-panel" role="tabpanel" aria-labelledby={`terminal-${tab}`}>
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={tab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
           <div className="code-row"><span className="line-number">1</span><code>{"{"}</code></div>
@@ -204,6 +276,13 @@ function App() {
   const {scrollYProgress} = useScroll();
   const progress = useSpring(scrollYProgress,{stiffness:100,damping:30});
   const animated = !reduced && !paused;
+  const [finePointer, setFinePointer] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const sync = () => setFinePointer(query.matches);
+    sync(); query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
   useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
   const scrollTo = (id:string)=>document.getElementById(id)?.scrollIntoView({behavior:animated?"smooth":"instant",block:"start"});
   async function copyEmail() {
@@ -212,6 +291,7 @@ function App() {
   }
   const filters:Filter[]=["All work","Web development","Data & ML","Systems"];
   return <MotionConfig reducedMotion={animated?"user":"always"} transition={spring}>
+    <CursorHalo enabled={animated && finePointer}/>
     <a className="skip-link" href="#main">Skip to content</a>
     <motion.div className="scroll-progress" style={{scaleX:reduced?scrollYProgress:progress}} aria-hidden="true"/>
     <header className="site-header">
@@ -223,22 +303,38 @@ function App() {
       </div>
     </header>
     <main id="main">
+      <div className="hero-stage">
+      <div className="hero-aurora" aria-hidden="true" data-testid="aurora-background">
+        <Aurora colorStops={theme === "dark" ? ["#527849", "#a6cf8e", "#345b40"] : ["#87aa70", "#b6cc99", "#769674"]}
+          speed={0.55} amplitude={0.85} blend={0.55} lightMode={theme === "light"} paused={!animated}/>
+      </div>
       <section className="hero wrap" id="top">
         <div className="hero-copy">
           <motion.div className="eyebrow" initial={{opacity:0}} animate={{opacity:1}}><span className="status-dot"/> OPEN TO INTERNSHIP OPPORTUNITIES</motion.div>
-          <motion.h1 initial={{opacity:0,y:15}} animate={{opacity:1,y:0}} transition={{...spring,delay:0.08}}>Reliable systems.<br/><span>Meaningful data.</span></motion.h1>
+          <h1 aria-label="Reliable systems. Meaningful data." className="animated-headline">
+            {animated ? <span aria-hidden="true"><BlurText text="Reliable systems." delay={100} className="headline-line"
+              animationFrom={{ filter: "blur(8px)", opacity: 0.2 }}
+              animationTo={[{ filter: "blur(3px)", opacity: 0.65 }, { filter: "blur(0px)", opacity: 1 }]} stepDuration={0.3}/>
+              <BlurText text="Meaningful data." delay={130} className="headline-line headline-accent"
+              animationFrom={{ filter: "blur(8px)", opacity: 0.2 }}
+              animationTo={[{ filter: "blur(3px)", opacity: 0.65 }, { filter: "blur(0px)", opacity: 1 }]} stepDuration={0.35}/></span>
+              : <>Reliable systems.<br/><span className="headline-accent">Meaningful data.</span></>}
+          </h1>
           <motion.p className="hero-description" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.18}}>I'm Syed Ali Mustafa Wasti. I build the backend, data pipelines, and interfaces that turn complex problems into useful software.</motion.p>
           <motion.div className="hero-actions" initial={{opacity:0}} animate={{opacity:1}} transition={{delay:0.24}}>
-            <motion.button className="primary-button" whileHover={{y:-2}} whileTap={{scale:0.97}} onClick={()=>scrollTo("work")}>Explore my work <ArrowDown size={17}/></motion.button>
+            <Magnet padding={20} magnetStrength={9} disabled={!animated || !finePointer}>
+              <motion.button className="primary-button" whileHover={{y:-2}} whileTap={{scale:0.97}} onClick={()=>scrollTo("work")}>Explore my work <ArrowDown size={17}/></motion.button>
+            </Magnet>
             <ExtLink href="./Syed-Ali-Mustafa-Wasti-CV.pdf" className="cv-link">View CV <ArrowUpRight size={16}/></ExtLink>
           </motion.div>
           <div className="hero-footnote"><MapPin size={15}/> Dubai, UAE <span>•</span> Computing & IT @ RIT Dubai</div>
         </div>
         <div className="hero-terminal"><Profile animated={animated}/><div className="terminal-note"><Code2 size={15}/><span>Backend-first. Data-minded. Always learning.</span></div></div>
       </section>
+      </div>
       <div className="impact wrap">
         <div className="impact-intro"><span className="section-label">ENGINEERING IN NUMBERS</span><span>Selected outcomes from my work</span></div>
-        {[["140+","analytical reports reviewed"],["40%","infrastructure downtime reduced"],["50+","React components architected"]].map(([n,l])=><div className="impact-stat" key={n}><strong>{n}</strong><span>{l}</span></div>)}
+        {[["140+","analytical reports reviewed"],["40%","infrastructure downtime reduced"],["50+","React components architected"]].map(([n,l])=><div className="impact-stat" key={n}><CountUp value={n} animated={animated}/><span>{l}</span></div>)}
       </div>
       <section id="work" className="work-section wrap">
         <Reveal><div className="section-heading"><div><span className="section-label">01 / SELECTED WORK</span><h2>Built to solve<br/>real problems.</h2></div><p>From student platforms to market analysis.<br/>A selection of projects and the engineering behind them.</p></div></Reveal>
@@ -277,7 +373,7 @@ function App() {
         </Reveal>
       </div></section>
     </main>
-    <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Syed Ali Mustafa Wasti</span><span>Made with React & Motion</span><button onClick={()=>scrollTo("top")}>Back to top <ArrowUpRight size={15}/></button></footer>
+    <footer className="site-footer wrap"><span>© {new Date().getFullYear()} Syed Ali Mustafa Wasti</span><span>React · Motion · Anime.js · React Bits</span><button onClick={()=>scrollTo("top")}>Back to top <ArrowUpRight size={15}/></button></footer>
   </MotionConfig>;
 }
 export default App;

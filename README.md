@@ -22,4 +22,13 @@ The implementation adapts documented Motion patterns rather than copied propriet
 - Code-tab crossfades and expanding case-study/experience content: `AnimatePresence`, following https://motion.dev/docs/react-animate-presence
 - Entrance animations, chart illustration reveals, button hover/press feedback, and reduced-motion handling through `MotionConfig` and `useReducedMotion`.
 
+## Anime.js and React Bits
+
+- Anime.js metric count-ups and staggered terminal-line reveals: https://animejs.com/documentation/animation/
+- React Bits Aurora background, with local pause, viewport/visibility suspension, WebGL fallback, and capped resolution: https://reactbits.dev/backgrounds/aurora
+- React Bits BlurText headline reveal: https://reactbits.dev/text-animations/blur-text
+- React Bits Magnet on the primary CTA: https://reactbits.dev/animations/magnet
+- Official TypeScript/CSS component sources were imported from React Bits' registry at https://reactbits.dev/r/Aurora-TS-CSS.json, https://reactbits.dev/r/BlurText-TS-CSS.json, and https://reactbits.dev/r/Magnet-TS-CSS.json.
+- The optional desktop cursor halo uses Motion values and springs. It retains the normal cursor and is disabled for touch devices, reduced-motion settings, and the animation pause control.
+
 The animated feature graphic is explicitly illustrative. All stated achievements are CV-reported, not independently verified benchmarks. Interface previews show feature concepts, not screenshots of deployed projects.
