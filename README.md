@@ -20,6 +20,22 @@ npm run build
 
 The static deployment bundle is `dist/public`. The included CV opens as a PDF in a separate tab. No backend, cookies, or browser storage are required.
 
+## GitHub and Vercel
+
+The source repository is `VideoPants/syed-ali-mustafa-wasti-portfolio` (private). The existing Vercel project is `syed-ali-mustafa-wasti-portfolio`, serving https://syed-ali-mustafa-wasti-portfolio.vercel.app.
+
+`vercel.json` defines the Vite framework, `npm ci` installation, `npm run build`, and `dist/public` output directory. Git integration is configured on the existing Vercel project, not a replacement project. Once linked, pushes to the production branch (`main`) can deploy production updates; other branches and pull requests follow the project's preview-deployment settings.
+
+Local checks before pushing:
+
+```sh
+npm ci
+npm run check
+npm run build
+```
+
+Do not commit `.env` files, connector credentials, `node_modules`, build output, or `.vercel` local association files.
+
 ## Motion implementation
 
 The implementation adapts documented Motion patterns rather than copied proprietary examples:
