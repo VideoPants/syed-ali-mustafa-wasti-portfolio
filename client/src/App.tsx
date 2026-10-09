@@ -8,6 +8,7 @@ import Aurora from "./components/Aurora";
 import BlurText from "./components/BlurText";
 import Magnet from "./components/Magnet";
 import Coursework from "./Coursework";
+import GitHubWork from "./GitHubWork";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, Database,
   Github, Linkedin, Mail, Moon, Sun, Pause, Play, MapPin, Code2, Terminal
@@ -25,16 +26,16 @@ const projects: {
   {
     id: "myrit", title: "A campus, connected.", category: "Web development",
     date: "Nov 2025 — Apr 2026", summary: "myRIT Student Application: a modular student portal for academic tracking, advisor scheduling, and campus life.",
-    stack: ["React 19", "Vite", "React Router"], metric: "50+", label: "modular components",
+    stack: ["React 19", "Express", "SQLite", "React Native Web"], metric: "50+", label: "modular components",
     href: "https://github.com/Hasan-github04/myRIT-app1",
-    details: ["Architected 50+ components using atomic design principles and custom light/dark theming.", "Implemented SIS tracking, a course shopping cart, and advisor scheduling.", "Built assignment tracking and community features with event discovery."]
+    details: ["Architected 50+ components using atomic design principles and custom light/dark theming (CV-reported scope).", "Implemented SIS tracking, a course shopping cart, and advisor scheduling.", "Public commits also add an Express API, SQLite schema and seed data, and frontend API access; the student-hub login is simulated."]
   },
   {
     id: "gpu", title: "Finding signal in markets.", category: "Data & ML",
     date: "Nov — Dec 2025", summary: "GPU, cryptocurrency, and government security analysis across a 6.8-year integrated time-series dataset.",
     stack: ["Python", "Ridge Regression", "Random Forest"], metric: "99.47%", label: "GPU price prediction R²",
     href: "https://github.com/VideoPants/GPU-Crypto-Policy-Analysis",
-    details: ["Applied the KDD process to 2,514 daily records and engineered 28 features, including volatility, lagged features, and interaction terms.", "Achieved 99.47% R² for GPU price prediction and 94.83% classification accuracy, as reported in the CV.", "Used K-Means to identify seven market regimes and develop stakeholder-specific recommendations."]
+    details: ["Applied the KDD process to 2,514 daily records and engineered 28 features, including volatility, lagged features, and interaction terms.", "CV-reported outcomes include 99.47% R² and 94.83% classification accuracy; the public regression code targets a GPU stock index, not retail GPU prices.", "Used K-Means for market-regime analysis; the public repository documents a two-cluster result, while the CV describes a different seven-regime analysis."]
   },
   {
     id: "flight", title: "Booking without bottlenecks.", category: "Web development",
@@ -48,7 +49,7 @@ const projects: {
     date: "Nov — Dec 2025", summary: "EcoTrack: a carbon footprint tracker that makes environmental data easier to understand and act on.",
     stack: ["React 19", "Chart.js", "React Context"], metric: "100+", label: "carbon sources tracked",
     href: "https://github.com/Vyshnav-Ramesh/ecotrack",
-    details: ["Led a three-person team on carbon data analysis.", "Integrated Carbon Interface and Weather APIs with response times under 200ms.", "Rendered 1,000+ chart points in under 500ms and created custom theming with React Context."]
+    details: ["Led a three-person team on carbon data analysis (CV-reported scope).", "Six merged authored PRs cover API service/hooks, a migration from Carbon Interface to Climatiq, layout fixes, validation, and preference-based trend filters.", "CV-reported benchmarks include API responses under 200ms and rendering 1,000+ chart points under 500ms; these have not been independently benchmarked here."]
   },
   {
     id: "airport", title: "Keeping operations in sync.", category: "Systems",
@@ -297,7 +298,7 @@ function App() {
     <motion.div className="scroll-progress" style={{scaleX:reduced?scrollYProgress:progress}} aria-hidden="true"/>
     <header className="site-header">
       <button className="brand" onClick={()=>scrollTo("top")} aria-label="Back to top"><Mark/><span>Ali Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
-      <nav aria-label="Main navigation">{[["Selected work","work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
+      <nav aria-label="Main navigation">{[["Selected work","work"],["GitHub","github-work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
       <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setPaused(!paused)} aria-label={paused?"Enable animations":"Pause animations"} title={paused?"Enable animations":"Pause animations"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
         <button className="icon-button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={`Switch to ${theme==="light"?"dark":"light"} mode`} data-testid="theme-toggle">{theme==="light"?<Moon size={18}/>:<Sun size={18}/>}</button>
         <button className="header-contact" onClick={()=>scrollTo("contact")}>Let's talk <ArrowUpRight size={16}/></button>
@@ -345,8 +346,9 @@ function App() {
           </button>)}</div>
           <motion.div layout className="projects-grid"><AnimatePresence mode="popLayout">{projects.filter(p=>filter==="All work"||p.category===filter).map(p=><ProjectCard key={p.id} project={p}/>)}</AnimatePresence></motion.div>
         </LayoutGroup>
-        <div className="work-note"><span>Project outcomes are reported in my CV.</span><ExtLink href="https://github.com/VideoPants">More on GitHub <ArrowUpRight size={15}/></ExtLink></div>
+        <div className="work-note"><span>Performance metrics are CV-reported; repository context is noted in Details.</span><button className="text-link" onClick={()=>scrollTo("github-work")}>Explore code & contributions <ArrowDown size={15}/></button></div>
       </section>
+      <GitHubWork/>
       <section className="experience-band" id="experience"><div className="wrap experience-layout">
         <Reveal className="experience-intro"><span className="section-label">02 / EXPERIENCE</span><h2>Learning by<br/>building.</h2><p>Hands-on experience across enterprise AI, infrastructure, and team leadership.</p><span className="experience-location"><MapPin size={16}/> Dubai, UAE</span></Reveal>
         <div className="experience-list">{experiences.map((e,i)=><article className="experience-item" key={e.company}>

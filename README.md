@@ -40,3 +40,10 @@ The supplied course list is preserved in `client/src/courses.json`: 32 distinct 
 The section opens with 12 relevant courses, including completed foundations and clearly labeled current studies. Visitors can view all courses, filter by status and subject, search codes/titles/topics, and expand full descriptions. No courses were omitted. NSSA 102 retains its original title and description, with the catalog retitling note preserved.
 
 Every course has curated metadata in `client/src/courseTags.ts`: course type, explicitly supported languages/technologies, and topics taught or currently studied. Tags are clickable filters and included in multi-term keyword search. Five topics are previewed with an expand control for the remainder. Languages not identified in the supplied description (for example, a specific GCIS programming language) are not guessed.
+# GitHub collection
+
+`client/src/githubData.ts` is a reviewed public-code snapshot from 9 October 2026, not a live API feed. The collection includes 14 non-empty public repositories under VideoPants (11 own repositories and three contribution forks) and two contributed team repositories. Private repositories and the empty `portfolio-v2` repository are excluded.
+
+All nine public authored PRs found in the GitHub review are listed with verified status: six merged, two open, and one closed without merging. Two grouped direct-commit highlights and one teammate PR merged by VideoPants are kept distinct from authored PRs. Each entry links to a repository, specific code path, PR, or commit. Fork code is linked to the actual contribution branch rather than assuming the default branch contains it.
+
+Repository descriptions were checked against source code, including the vaguely named academic exercises. Tutorial, collaborative, port, and early prototype limitations are explicitly identified. Existing CV performance claims remain labeled CV-reported; public code is not presented as an independently run benchmark. The GPU analysis code targets a stock index; EcoTrack's carbon service migrated to Climatiq; myRIT includes an Express/SQLite backend with simulated login.
