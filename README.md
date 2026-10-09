@@ -20,7 +20,7 @@ npm run dev
 npm run build
 ```
 
-The static deployment bundle is `dist/public`. The included CV opens as a PDF in a separate tab. No backend, cookies, or browser storage are required.
+The static deployment bundle is `dist/public`. The included CV opens as a PDF in a separate tab. Contact delivery uses a Vercel Node.js function at `api/contact.js`. No cookies or browser storage are used by the application.
 
 ## GitHub and Vercel
 
@@ -79,3 +79,27 @@ The visitor-facing portfolio omits review methodology, source-provenance disclai
 ## Mobile project layout
 
 Below 850px, the airport operations graphic uses content-driven height so wrapped function rows, including SCALE, remain inside its surface. The contribution-navigation action occupies a separate flex row with explicit spacing and no inherited top margin. Desktop project layouts are unchanged.
+
+## Secure contact delivery
+
+The contact section has name, reply email, subject, and message fields. A Vercel function validates input, verifies Cloudflare Turnstile on the server (including hostname and action), and sends plain-text email through Resend. The recipient is fixed in server code to `aliwasti786@gmail.com`; visitors cannot supply a recipient or sender. Resend's `reply_to` is the visitor address, so replies reach the sender without spoofing their address.
+
+Configure these environment variables in the existing Vercel project's Production environment, then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | A Resend sending-only key scoped to the sender domain where available. Mark it sensitive. |
+| `CONTACT_FROM_EMAIL` | A sender on a domain verified in Resend, e.g. `Portfolio <contact@your-domain.com>`. Do not impersonate a Gmail sender. |
+| `TURNSTILE_SECRET_KEY` | The Cloudflare Turnstile widget's secret. Mark it sensitive. |
+| `TURNSTILE_SITE_KEY` | The corresponding public widget site key. |
+| `CONTACT_ALLOWED_ORIGINS` | `https://syed-ali-mustafa-wasti-portfolio.vercel.app` (comma-separated HTTPS origins if you add a custom domain). |
+
+Restrict the Turnstile widget to the production hostname. Its action is `contact`. Do not add localhost or public test keys to production. These settings are read at runtime; none belong in `VITE_*` variables or source control. All four email/security values must exist before the form enables sending.
+
+The endpoint enforces origin checks, JSON input, length limits, header-injection rejection, a honeypot, mandatory single-use Turnstile verification, request timeouts, and Resend idempotency. Per-instance throttling limits six attempts per ten minutes, but is not a global distributed rate limiter; add a Vercel Firewall rate-limit rule for `/api/contact` for stronger traffic control. The application does not log or store message bodies. Resend and Cloudflare process submissions/security data under their own service policies. There are no visitor auto-replies and no user-controlled email destination.
+
+A successful response means Resend accepted the send request, not that Gmail inbox placement was independently confirmed. Missing configuration or provider failures never display success. In the static Computer preview, the form stays safely unavailable because Vercel functions run only on Vercel; the direct email link remains usable.
+
+Use `npm test` for server tests (provider calls are mocked, so no test emails are sent), plus `npm run check` and `npm run build`. After configuration, test a real submission on the production site and confirm receipt in the inbox before declaring delivery operational.
+
+Implementation references: [Resend email API](https://resend.com/docs/api-reference/emails/send-email), [Turnstile server validation](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/), and [Turnstile testing](https://developers.cloudflare.com/turnstile/troubleshooting/testing/).

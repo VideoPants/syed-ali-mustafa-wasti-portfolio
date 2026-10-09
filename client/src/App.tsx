@@ -9,6 +9,7 @@ import BlurText from "./components/BlurText";
 import Magnet from "./components/Magnet";
 import Coursework from "./Coursework";
 import GitHubWork from "./GitHubWork";
+import ContactForm from "./ContactForm";
 import { stackData } from "./stackData";
 import { MotionPreference, useMotionEnabled } from "./MotionPreference";
 import {
@@ -397,8 +398,9 @@ function App() {
       <Coursework/>
       <section id="contact" className="contact-section"><div className="wrap">
         <Reveal><div className="contact-top"><span className="section-label">05 / LET'S CONNECT</span><span><i className="status-dot"/> OPEN TO INTERNSHIPS</span></div>
-          <div className="contact-layout"><div><h2>Good systems start<br/>with a conversation.</h2><p>Looking for a developer who thinks across backend, data, and AI? I'd love to hear what you're building.</p></div>
-          <div className="contact-links"><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={24}/></a><div className="social-links"><ExtLink href={linkedin}><Linkedin size={16}/> LinkedIn <ArrowUpRight size={14}/></ExtLink><ExtLink href="https://github.com/VideoPants"><Github size={16}/> GitHub <ArrowUpRight size={14}/></ExtLink><button onClick={copyEmail} data-testid="copy-email">{copyStatus==="Email copied"?<Check size={16}/>:<Copy size={16}/>} Copy email</button></div><p className="copy-status" role="status">{copyStatus}</p></div>
+          <div className="contact-layout"><div><h2>Good systems start<br/>with a conversation.</h2><p>Looking for a developer who thinks across backend, data, and AI? I'd love to hear what you're building.</p>
+          <div className="contact-links"><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={24}/></a><div className="social-links"><ExtLink href={linkedin}><Linkedin size={16}/> LinkedIn <ArrowUpRight size={14}/></ExtLink><ExtLink href="https://github.com/VideoPants"><Github size={16}/> GitHub <ArrowUpRight size={14}/></ExtLink><button onClick={copyEmail} data-testid="copy-email">{copyStatus==="Email copied"?<Check size={16}/>:<Copy size={16}/>} Copy email</button></div><p className="copy-status" role="status">{copyStatus}</p></div></div>
+          <ContactForm/>
           </div>
         </Reveal>
       </div></section>
