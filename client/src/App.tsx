@@ -7,6 +7,7 @@ import { animate, stagger } from "animejs";
 import Aurora from "./components/Aurora";
 import BlurText from "./components/BlurText";
 import Magnet from "./components/Magnet";
+import Coursework from "./Coursework";
 import {
   ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, Database,
   Github, Linkedin, Mail, Moon, Sun, Pause, Play, MapPin, Code2, Terminal
@@ -296,7 +297,7 @@ function App() {
     <motion.div className="scroll-progress" style={{scaleX:reduced?scrollYProgress:progress}} aria-hidden="true"/>
     <header className="site-header">
       <button className="brand" onClick={()=>scrollTo("top")} aria-label="Back to top"><Mark/><span>Ali Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
-      <nav aria-label="Main navigation">{[["Selected work","work"],["Experience","experience"],["About","about"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
+      <nav aria-label="Main navigation">{[["Selected work","work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
       <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setPaused(!paused)} aria-label={paused?"Enable animations":"Pause animations"} title={paused?"Enable animations":"Pause animations"}>{paused?<Play size={16}/>:<Pause size={16}/>}</button>
         <button className="icon-button" onClick={()=>setTheme(theme==="light"?"dark":"light")} aria-label={`Switch to ${theme==="light"?"dark":"light"} mode`} data-testid="theme-toggle">{theme==="light"?<Moon size={18}/>:<Sun size={18}/>}</button>
         <button className="header-contact" onClick={()=>scrollTo("contact")}>Let's talk <ArrowUpRight size={16}/></button>
@@ -363,10 +364,11 @@ function App() {
         </div><div className="skills">
           {[["Languages","Java · Python · SQL · JavaScript · HTML · CSS"],["Application development","React 19 · Spring Boot · Node.js · REST APIs · JSON"],["Data & enterprise","Snowflake · SAP BW · SAP Datasphere · Power BI · MariaDB · SQLite"],["AI & backend workflows","Ollama · FastAPI · SQLAlchemy · Celery · JWT · RBAC"],["Version control","Git · GitHub · GitLab"]].map(([title,items])=><div className="skill-row" key={title}><h3>{title}</h3><p>{items}</p></div>)}
         </div></div></Reveal>
-        <Reveal className="education"><span className="section-label">EDUCATION</span><div><h3>BSc Computing & Information Technology</h3><p>Rochester Institute of Technology Dubai</p><span>Database Management · Data Mining · UI & UX · Information Requirements Modelling</span></div><span className="education-date">JAN 2024 — DEC 2027</span></Reveal>
+        <Reveal className="education"><span className="section-label">EDUCATION</span><div><h3>BSc Computing & Information Technology</h3><p>Rochester Institute of Technology Dubai</p><span>Database Management · Data Mining · UI & UX · Information Requirements Modelling</span><button className="education-course-link" onClick={()=>scrollTo("coursework")} data-testid="education-coursework">Explore all coursework <ArrowDown size={15}/></button></div><span className="education-date">JAN 2024 — DEC 2027</span></Reveal>
       </section>
+      <Coursework/>
       <section id="contact" className="contact-section"><div className="wrap">
-        <Reveal><div className="contact-top"><span className="section-label">04 / LET'S CONNECT</span><span><i className="status-dot"/> OPEN TO INTERNSHIPS</span></div>
+        <Reveal><div className="contact-top"><span className="section-label">05 / LET'S CONNECT</span><span><i className="status-dot"/> OPEN TO INTERNSHIPS</span></div>
           <div className="contact-layout"><div><h2>Good systems start<br/>with a conversation.</h2><p>Looking for a developer who thinks across backend, data, and AI? I'd love to hear what you're building.</p></div>
           <div className="contact-links"><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={24}/></a><div className="social-links"><ExtLink href={linkedin}><Linkedin size={16}/> LinkedIn <ArrowUpRight size={14}/></ExtLink><ExtLink href="https://github.com/VideoPants"><Github size={16}/> GitHub <ArrowUpRight size={14}/></ExtLink><button onClick={copyEmail} data-testid="copy-email">{copyStatus==="Email copied"?<Check size={16}/>:<Copy size={16}/>} Copy email</button></div><p className="copy-status" role="status">{copyStatus}</p></div>
           </div>

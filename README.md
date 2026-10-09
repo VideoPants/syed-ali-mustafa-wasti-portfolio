@@ -32,3 +32,9 @@ The implementation adapts documented Motion patterns rather than copied propriet
 - The optional desktop cursor halo uses Motion values and springs. It retains the normal cursor and is disabled for touch devices, reduced-motion settings, and the animation pause control.
 
 The animated feature graphic is explicitly illustrative. All stated achievements are CV-reported, not independently verified benchmarks. Interface previews show feature concepts, not screenshots of deployed projects.
+
+## Coursework
+
+The supplied course list is preserved in `client/src/courses.json`: 32 distinct course entries, comprising 26 completed and six in progress for Fall 2026. ISTE 499 records two completed co-op terms, not two distinct course codes. Each course includes its full supplied catalog description and first-person website blurb.
+
+The section opens with 12 relevant courses, including completed foundations and clearly labeled current studies. Visitors can view all courses, filter by status and subject, search codes/titles/topics, and expand full descriptions. No courses were omitted. NSSA 102 retains its original title and description, with the catalog retitling note preserved.

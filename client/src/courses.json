@@ -1,0 +1,258 @@
+[
+  {
+    "code": "GCIS 123",
+    "title": "Software Development and Problem Solving I",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "A first course introducing students to the fundamentals of computational problem solving. Students will learn a systematic approach to problem solving, including how to frame a problem in computational terms, how to decompose larger problems into smaller components, how to implement innovative software solutions using a contemporary programming language, how to critically debug their solutions, and how to assess the adequacy of the software solution. Additional topics include an introduction to object-oriented programming and data structures such as arrays and stacks. Students will complete both in-class and out-of-class assignments.",
+    "summary": "I learned a systematic approach to computational problem solving: framing problems, breaking them into smaller parts, implementing and debugging solutions in a modern programming language. It also introduced object-oriented programming and data structures such as arrays and stacks."
+  },
+  {
+    "code": "GCIS 124",
+    "title": "Software Development and Problem Solving II",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "A second course that delves further into computational problem solving, now with a focus on an object-oriented perspective. There is a continued emphasis on basic software design, testing & verification, and incremental development. Key topics include theoretical abstractions such as classes, objects, encapsulation, inheritance, interfaces, polymorphism, software design comprising multiple classes with UML, data structures (e.g. lists, trees, sets, maps, and graphs), exception/error handling, I/O including files and networking, concurrency, and graphical user interfaces. Additional topics include basic software design principles (coupling, cohesion, information expert, open-closed principle, etc.), test driven development, design patterns, data integrity, and data security.",
+    "summary": "I built on my programming foundation with object-oriented design (classes, inheritance, interfaces, polymorphism, UML) and data structures like lists, trees, maps, and graphs. I also practiced testing and test-driven development, exception handling, file and network I/O, concurrency, GUIs, and design patterns."
+  },
+  {
+    "code": "ISTE 140",
+    "title": "Web & Mobile I",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course introduces students to the fundamentals of web and mobile design and development. Students will learn the core building blocks of the web, including HTML, CSS, and JavaScript, and apply visual design principles to create responsive and accessible interfaces. Topics include preparing digital images and graphics for the web, layout and typography, color and animation, and user experience concepts. Students will also be introduced to traditional and generative AI workflows and tools used in professional practice for coding, prototyping, and project development. Emphasis is placed on hands-on exercises and projects to practice both design and implementation, preparing students for more advanced coursework in web and mobile design.",
+    "summary": "I learned the fundamentals of web and mobile design and development with HTML, CSS, and JavaScript, applying visual design principles to build responsive, accessible interfaces through hands-on projects."
+  },
+  {
+    "code": "ISTE 230",
+    "title": "Introduction to Database and Data Modeling",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course surveys the fundamental concepts and theories used in organizing and structuring data that arise in a wide range of contexts (e.g. lab sciences, economic, social services, computing system performance, environmental sustainability). Course topics include data organization theory, basic relational model theory, normalization theory, relational algebra, data quality, data integrity and security, and mapping a data model into a database schema. Students will learn how to construct and use databases while maintaining the security and integrity of data as well as develop AI literacy in the context of data model design, learning how to apply and critique Artificial Intelligence responsibly and ethically. Hands-on assessments are included in this course.",
+    "summary": "I learned how to organize and structure data using the relational model, normalization, and relational algebra, and how to map a data model into a database schema while maintaining data integrity and security."
+  },
+  {
+    "code": "ISTE 240",
+    "title": "Web & Mobile II",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course builds on the basics of web page development that are presented in Web & Mobile I and extends that knowledge to focus on theories, issues, technologies, exploration of AI tools, as they apply to the design and development of web sites. An overview of web design concepts, including usability, accessibility, information architecture, and design process in the context of the web will be covered. Introduction to web site technologies, including HTTP, web client and server programming, and dynamic page generation from a database also will be explored.",
+    "summary": "I extended my web development skills to cover usability, accessibility, information architecture, and the design process, along with HTTP, client and server programming, and generating dynamic pages from a database."
+  },
+  {
+    "code": "ISTE 260",
+    "title": "Designing the User Experience",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "The user experience is an important design consideration in the development of any product or system. In this course, the foundations of user-centered design and human / computer interaction (HCI) are introduced through team-based projects, in-class activities, and individual work. Students will be introduced to a development lifecycle, from idea generation, requirements gathering, research and benchmarking, project planning and team roles, design development through storyboards and prototyping, usability evaluation through iterative testing.",
+    "summary": "I learned user-centered design and human-computer interaction fundamentals through team projects, working from requirements gathering and research through storyboards, prototyping, and iterative usability testing."
+  },
+  {
+    "code": "ISTE 340",
+    "title": "Client Programming",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course will explore the analysis, design, development, and implementation of client-side programming in the context of Internet technologies, mobile devices, Web-based client systems and desktop applications. Students will learn to design and build usable and effective interactive systems, clients, and interfaces. Key features addressed will include browser and platform compatibility, object reusability, bandwidth and communications issues, development environments and architectures, privacy and security, and related technologies and APIs. Programming is required.",
+    "summary": "I analyzed, designed, and built client-side programs for web, mobile, and desktop contexts, addressing browser and platform compatibility, reusability, performance, privacy, and security."
+  },
+  {
+    "code": "ISTE 430",
+    "title": "Information Requirements Modeling",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "Students will survey and apply contemporary techniques used in analyzing and modeling information requirements. Requirements will be elicited in a variety of domains and abstracted at conceptual, logical, and physical levels of detail. Process, data, and state modeling will be applied in projects that follow a systems development lifecycle. Object-oriented modeling will be explored and contrasted with data and process oriented modeling. Individual and team modeling assignments will be required.",
+    "summary": "I applied contemporary techniques for eliciting, analyzing, and modeling information requirements, using process, data, state, and object-oriented modeling in projects that followed a systems development lifecycle."
+  },
+  {
+    "code": "ISTE 470",
+    "title": "Data Mining and Exploration",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "Rapidly expanding volumes of data from all areas of society are becoming available in digital form. High value information and knowledge is embedded in many of these data volumes. Unlocking this information can provide many benefits, and may also raise ethical questions in certain circumstances. This course provides students with a hands-on introduction to how interactive data exploration and data mining software can be used for data-driven knowledge discovery, including domains such as business, environmental management, healthcare, finance, and transportation. Data mining techniques and their application to large data sets will be discussed in detail, including classification, clustering, association rule mining, and anomaly detection. In addition, students will learn the importance of applying data visualization practices to facilitate exploratory data analysis.",
+    "summary": "I gained hands-on experience using data exploration and data mining software for data-driven knowledge discovery, including classification, clustering, association rule mining, and anomaly detection, supported by data visualization for exploratory analysis."
+  },
+  {
+    "code": "NSSA 102",
+    "title": "Computer Systems Concepts",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course teaches the student the essential technologies needed by NSSA majors, focused on PC and mainframe hardware topics. They include how those platforms operate, how they are configured, and the operation of their major internal components. Also covered are the basic operating system interactions with those platforms, physical security of assets, and computing-centric mathematical concepts.",
+    "summary": "I learned the essential hardware technologies behind PC and mainframe platforms, including how they operate and are configured, how they interact with the operating system, physical security of assets, and computing-centric math."
+  },
+  {
+    "code": "NSSA 221",
+    "title": "Systems Administration I",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course provides students with a foundational understanding of the role of a system administrator in a large organization. Students will configure services, write scripts, and manage Linux and Windows servers. Emphasis is placed on security, deployment strategies, and troubleshooting using modern tools. To support professional growth, students will also develop AI literacy, learning how to evaluate, apply, and critique Artificial Intelligence responsibly and ethically in the context of systems administration. Coursework includes labs, an essay, and a final hands-on practical exam. Together these activities emphasize both technical proficiency and ethical decision-making through applied, project-based learning.",
+    "summary": "I learned the role of a system administrator by configuring services, writing scripts, and managing Linux and Windows servers, with an emphasis on security, deployment strategies, and troubleshooting."
+  },
+  {
+    "code": "NSSA 241",
+    "title": "Introduction to Routing and Switching",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course provides an introduction to wired network infrastructures, topologies, technologies, and the protocols required for effective end-to-end communication. Basic security concepts for TCP/IP based technologies are introduced. Networking layers 1, 2, and 3 are examined in-depth using the International Standards Organization’s Open Systems Interconnection and TCP/IP models as reference. Course topics focus on the TCP/IP protocol suite, the Ethernet LAN protocol, switching technology, and routed and routing protocols common in TCP/IP networks. The lab assignments mirror the lecture content, providing an experiential learning component for each topic covered.",
+    "summary": "I studied wired network infrastructure and protocols across layers 1-3 using the OSI and TCP/IP models, including Ethernet, switching, and routing, with lab work for each topic."
+  },
+  {
+    "code": "CSEC 140",
+    "title": "Introduction to Cybersecurity",
+    "group": "Computing & IT Core",
+    "status": "Completed",
+    "description": "This course will introduce many fundamental cybersecurity concepts. The course will teach students to think about information systems using an adversarial mindset, evaluate risk to information systems, and introduce controls that can be implemented to reduce risk. Topics will include authentication systems, data security and encryption, risk management and security regulatory frameworks, networking and system security, application security, organizational and human security considerations, and societal implications of cybersecurity issues. These topics will be discussed at an introductory level with a focus on applied learning through hands-on virtual lab exercises.",
+    "summary": "I learned foundational cybersecurity concepts with an adversarial mindset, covering risk evaluation, authentication, encryption, network, system, and application security, and security frameworks through hands-on virtual labs."
+  },
+  {
+    "code": "MATH 131",
+    "title": "Discrete Mathematics",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "This course is an introduction to the topics of discrete mathematics, including number systems, sets and logic, relations, combinatorial methods, graph theory, regular sets, vectors, and matrices.",
+    "summary": "I studied the core topics of discrete mathematics, including number systems, sets and logic, relations, combinatorics, graph theory, vectors, and matrices."
+  },
+  {
+    "code": "MATH 161",
+    "title": "Applied Calculus",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "This course is an introduction to the study of differential and integral calculus, including the study of functions and graphs, limits, continuity, the derivative, derivative formulas, applications of derivatives, the definite integral, the fundamental theorem of calculus, basic techniques of integral approximation, exponential and logarithmic functions, basic techniques of integration, an introduction to differential equations, and geometric series. Applications in business, management sciences, and life sciences will be included with an emphasis on manipulative skills.",
+    "summary": "I learned differential and integral calculus, including limits, derivatives, integrals, and an introduction to differential equations, with applications in business, management, and life sciences."
+  },
+  {
+    "code": "STAT 145",
+    "title": "Introduction to Statistics I",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "This course introduces statistical methods of extracting meaning from data, and basic inferential statistics. Topics covered include data and data integrity, exploratory data analysis, data visualization, numeric summary measures, the normal distribution, sampling distributions, confidence intervals, and hypothesis testing. The emphasis of the course is on statistical thinking rather than computation. Statistical software is used.",
+    "summary": "I learned to extract meaning from data using exploratory analysis, visualization, summary measures, confidence intervals, and hypothesis testing, with an emphasis on statistical thinking and the use of statistical software."
+  },
+  {
+    "code": "CHMG 141",
+    "title": "General & Analytical Chemistry I",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "This is a general chemistry course for students in the life and physical sciences. College chemistry is presented as a science based on empirical evidence that is placed into the context of conceptual, visual, and mathematical models. Students will learn the concepts, symbolism, and fundamental tools of chemistry necessary to carry on a discourse in the language of chemistry. Emphasis will be placed on the relationship between atomic structure, chemical bonds, and the transformation of these bonds through chemical reactions. The fundamentals of organic chemistry are introduced throughout the course to emphasize the connection between chemistry and the other sciences.",
+    "summary": "I learned the concepts and tools of general chemistry, focusing on atomic structure, chemical bonding, and chemical reactions, with an introduction to organic chemistry."
+  },
+  {
+    "code": "CHMG 145",
+    "title": "General & Analytical Chemistry I Lab",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "The course combines hands-on laboratory exercises with workshop-style problem sessions to complement the CHMG-141 lecture material. The course emphasizes laboratory techniques and data analysis skills. Topics include: gravimetric, volumetric, thermal, titration and spectrophotometric analyses, and the use of these techniques to analyze chemical reactions.",
+    "summary": "I practiced laboratory techniques and data analysis, using gravimetric, volumetric, thermal, titration, and spectrophotometric methods to analyze chemical reactions."
+  },
+  {
+    "code": "BIOG 140",
+    "title": "Cell and Molecular Biology for Engineers I",
+    "group": "Math & Science",
+    "status": "Completed",
+    "description": "This is the first course of a two-course sequence designed to introduce biomedical engineering students to the molecular and cellular basis of life with a particular emphasis on the integration of molecular systems that underscore human physiology. This course will start with the basic chemistry of biological macromolecules and then explore the cell starting from the nucleus and moving outward. Major topics will include: DNA replication; molecular basis of inheritance; the biology of RNA; gene expression; protein synthesis; and enzyme kinetics.",
+    "summary": "I studied the molecular and cellular basis of life, including biological macromolecules, DNA replication, inheritance, RNA, gene expression, protein synthesis, and enzyme kinetics."
+  },
+  {
+    "code": "ECON 101",
+    "title": "Principles of Microeconomics",
+    "group": "General Education",
+    "status": "Completed",
+    "description": "Microeconomics studies the workings of individual markets. That is, it examines the interaction of the demanders of goods and services with the suppliers of those goods and services. It explores how the behavior of consumers (demanders), the behavior of producers (suppliers), and the level of market competition influence market outcomes.",
+    "summary": "I learned how consumer behavior, producer behavior, and market competition interact to shape outcomes in individual markets."
+  },
+  {
+    "code": "PHIL 202",
+    "title": "Foundations of Moral Philosophy",
+    "group": "General Education",
+    "status": "Completed",
+    "description": "This course is a survey of foundational, and normative, approaches to moral philosophy and their motivating moral questions. Topics will include virtue ethics, deontology, consequentialism, and other approaches. Some of the questions to be examined are: How is human nature related to morality? What are the grounds for moral obligations? Is there an ultimate moral principle? How do we reason about what to do? Can reason determine how we ought to live? What are moral judgments? Are there universal goods? What constitutes a morally worthwhile life? Can morality itself be challenged?",
+    "summary": "I surveyed major approaches to moral philosophy, including virtue ethics, deontology, and consequentialism, and examined questions about moral obligation, reasoning, and judgment."
+  },
+  {
+    "code": "UWRT 150",
+    "title": "FYW: Writing Seminar",
+    "group": "General Education",
+    "status": "Completed",
+    "description": "Writing Seminar is designed to develop first-year students’ proficiency in analytical and rhetorical reading and writing, and critical thinking. Students will read, understand, and interpret a variety of non-fiction texts representing different cultural perspectives and/or academic disciplines. These texts are designed to challenge students intellectually and to stimulate their writing for a variety of contexts and purposes. Through inquiry-based assignment sequences, students will develop academic research and literacy practices that will be further strengthened throughout their academic careers. Particular attention will be given to the writing process, including an emphasis on teacher-student conferencing, critical self-assessment, class discussion, peer review, formal and informal writing, research, and revision. The course also emphasizes the principles of intellectual property and academic integrity for both current academic and future professional writing.",
+    "summary": "I developed analytical and rhetorical reading and writing, critical thinking, and academic research skills through a process of drafting, peer review, conferencing, and revision."
+  },
+  {
+    "code": "MLFR 201",
+    "title": "Beginning French I",
+    "group": "General Education",
+    "status": "Completed",
+    "description": "This is the first course in a two-course sequence. The sequence provides students without prior exposure to the language with a sound basis for learning French as it is used today in its spoken and written forms. The goal of the sequence is proficiency in communication skills with an emphasis on oral proficiency. The sequence also acquaints students with contemporary culture and life in French-speaking countries.",
+    "summary": "I began learning French in its spoken and written forms, with an emphasis on oral communication and an introduction to contemporary culture in French-speaking countries."
+  },
+  {
+    "code": "YOPS 10",
+    "title": "RIT 365: RIT Connections",
+    "group": "Other",
+    "status": "Completed",
+    "description": "RIT 365 students participate in experiential learning opportunities designed to launch them into their career at RIT, support them in making multiple and varied connections across the university, and immerse them in processes of competency development. Students will plan for and reflect on their first-year experiences, receive feedback, and develop a personal plan for future action in order to develop foundational self-awareness and recognize broad-based professional competencies.",
+    "summary": "I took part in experiential learning to build connections across RIT, reflect on my first-year experience, and develop a personal plan for building professional competencies."
+  },
+  {
+    "code": "ISTE 99",
+    "title": "School of Information Second Year Seminar",
+    "group": "Other",
+    "status": "Completed",
+    "description": "This course helps students prepare for cooperative employment by developing job search approaches and material. Students will explore current and emerging aspects of IST fields to help focus their skill development strategies. Students are introduced to the Office of Career Services and Cooperative Education, and learn about their professional and ethical responsibilities for their co-op and subsequent professional experiences. Students will work collaboratively to build résumés, cover letters, and prepare for interviewing.",
+    "summary": "I prepared for co-op employment by building my résumé and cover letters, practicing interviewing, exploring IST fields, and learning about professional and ethical responsibilities."
+  },
+  {
+    "code": "ISTE 499",
+    "title": "Undergraduate Co-op (completed twice: Spring 2026 and Summer 2026)",
+    "group": "Other",
+    "status": "Completed",
+    "description": "Students perform paid, professional work related to their program of study. Students work full-time during the term they are registered for co-op. Students must complete a student co-op work report for each term they are registered; students also are evaluated each term by their employer. A satisfactory grade is given for co-op when both a completed student co-op report and a corresponding employer report that indicates satisfactory student performance are received.",
+    "summary": "I completed two terms of full-time, paid professional co-op work related to my program (Spring and Summer 2026), with employer evaluations and co-op work reports each term."
+  },
+  {
+    "code": "ANTH 380",
+    "title": "Nationalism and Identity",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "Nationalism is often described in terms of strong sentiments and acts of self-determination on the part of members of a nation as distinct from the state that is necessarily a territorially and politically defined entity. This course will explore leading theories related to the origins of contemporary nationalism and nationalism's importance within the context of state societies, especially in Europe. The past as an invented historical or imagined reality will be highlighted, as invented pasts contribute to claims for exclusive national culture and both exclusive and contested identities. The relationships between culture, literacy, and capitalism will be applied to understanding select historical and ethnographic cases of nationalism.",
+    "summary": "I am currently studying leading theories of the origins of contemporary nationalism and its role in state societies, especially in Europe, including how invented or imagined pasts shape claims to national culture and identity, applied to historical and ethnographic cases."
+  },
+  {
+    "code": "ARTH 136",
+    "title": "Survey: Renaissance to Modern Art",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "In this course students will examine the forms, styles, functions, and meanings of important objects and monuments dating from the Renaissance through the beginning of the twentieth century, and consider these works of art in their social, historical and cultural contexts. The primary goals of this course are to learn how to look and how to describe and analyze what we see, and to use these skills to understand and explain how art visually expresses meaning. At the end of the term, students will have gained a foundational knowledge of the object, scope and methods of the discipline of art history. The knowledge obtained in this introductory course will also guide students in their own creative endeavors.",
+    "summary": "I am currently studying major works of art from the Renaissance to the early twentieth century, learning to look at, describe, and analyze art in its social, historical, and cultural contexts."
+  },
+  {
+    "code": "BIOL 130",
+    "title": "Introduction to Bioinformatics",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "This course will explore topics in the field of bioinformatics including tools and resources used by the discipline, including direct experience with the common user environment.",
+    "summary": "I am currently exploring the field of bioinformatics, including the tools and resources used in the discipline, with direct experience in its common user environment."
+  },
+  {
+    "code": "ISTE 438",
+    "title": "Contemporary Databases",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "This course will introduce the topic of contemporary databases by covering the design, application and use of non-relational (NoSQL) database technologies. Topics include an overview of data types, structuring and processing data and knowledge, data transformation, and data storage and warehousing. Students will learn the interaction between relational and non-relational databases in the Cloud or other storage media. Programming assignments will be required.",
+    "summary": "I am currently learning to design and use non-relational (NoSQL) databases, covering data types, data transformation, storage and warehousing, and how relational and non-relational databases work together in the cloud, with programming assignments."
+  },
+  {
+    "code": "ISTE 500",
+    "title": "Senior Development Project I",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "The first course in a two-course, senior level, system development capstone project. Students form project teams and work with sponsors to define system requirements. Teams then create architectures and designs, and depending on the project, also may begin software development. Requirements elicitation and development practices introduced in prior coursework are reviewed, and additional methods and processes are introduced. Student teams are given considerable latitude in how they organize and conduct project work.",
+    "summary": "I am currently working on a team-based senior capstone project with a sponsor, defining system requirements and creating architectures and designs, and possibly beginning software development depending on the project."
+  },
+  {
+    "code": "NSSA 220",
+    "title": "Task Automation Using Interpretive Languages",
+    "group": "Currently taking (Fall 2026)",
+    "status": "In progress",
+    "description": "An introduction to the Linux operating system and scripting in high-level and shell languages. The course will cover basic user-level commands to the Linux operating system, followed by basic control structures, and data structures in both high-level and shell languages of choice. Examples will include interfacing with the underlying operating system and processing structured data.",
+    "summary": "I am currently learning the Linux operating system and scripting in high-level and shell languages, including control structures, data structures, interfacing with the operating system, and processing structured data."
+  }
+]
