@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" role="img" aria-labelledby="logo-title">
-  <title id="logo-title">Syed Ali Mustafa Wasti · SW monogram</title>
-  <path d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z" fill="#e2ecd8"/>
-  <path d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z" stroke="#346d44" stroke-opacity=".25" stroke-width="1.2"/>
-  <g stroke="#346d44" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M22 14H14L10 18V21L22 27V30L18 34H10"/>
-    <path d="M26 14L29 34L34 24L39 34L42 14"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>Syed Ali Mustafa Wasti — SW monogram</title><path d="M40 128 V40 H128 M384 40 H472 V128 M472 384 V472 H384 M128 472 H40 V384" fill="none" stroke="#346D44" stroke-width="24" stroke-linecap="square"/><path d="M200 170 H128 L108 190 V236 L128 256 H160 L180 276 V322 L160 342 H88" fill="none" stroke="#19271F" stroke-width="40" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M268 150 V322 L288 342 H384 L404 322 V150" fill="none" stroke="#19271F" stroke-width="40" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M336 206 V322" stroke="#346D44" stroke-width="40" stroke-linecap="butt"/></svg>

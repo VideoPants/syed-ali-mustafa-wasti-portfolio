@@ -2,7 +2,7 @@
 
 A React portfolio rebuilt from the supplied CV. Uses Vite, Motion for React, and Lucide icons. The right-side profile terminal, case studies, education, experience, skills, and contact links are all backed by CV content.
 
-The custom SW brand mark uses drawn geometric letterforms and a chamfered frame, paired with the full-name wordmark. The header SVG adapts to light/dark theme tokens. `public/syed-wasti-logo.svg` is the standalone vector version, and `public/favicon.svg` is a high-contrast small-size variant.
+Brand assets are the user's supplied SAMW logos, preserved as SVG vectors in `public/brand/`. Desktop headers use the full lockup; compact headers use the supplied symbol beside the full name. Both swap between the original light and dark variants on theme change, as does the favicon. The legacy standalone logo and favicon paths also contain the supplied light symbol, replacing the former custom mark.
 
 ## Motion visibility and controls
 

@@ -92,16 +92,15 @@ const experiences = [
   }
 ];
 
-function Mark() {
-  return <svg className="brand-logo" width="40" height="40" viewBox="0 0 48 48" fill="none" role="img" aria-label="Syed Ali Mustafa Wasti, SW monogram">
-    <title>Syed Ali Mustafa Wasti · SW monogram</title>
-    <path className="logo-surface" d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z"/>
-    <path className="logo-outline" d="M10 2H35L46 13V38L38 46H10L2 38V10L10 2Z" strokeWidth="1.2"/>
-    <g stroke="currentColor" strokeWidth="2.8" strokeLinecap="square" strokeLinejoin="miter">
-      <path d="M22 14H14L10 18V21L22 27V30L18 34H10"/>
-      <path d="M26 14L29 34L34 24L39 34L42 14"/>
-    </g>
-  </svg>;
+function BrandLogo({ theme }: { theme: string }) {
+  return <>
+    <img className="brand-lockup" src={`./brand/logo-lockup-${theme}.svg`} width="2282" height="512"
+      alt="Syed Ali Mustafa Wasti · Computing & IT, VR, Web, Data"/>
+    <span className="brand-compact">
+      <img className="brand-logo" src={`./brand/logo-mark-${theme}.svg`} width="512" height="512" alt=""/>
+      <span className="brand-name">Syed Ali Mustafa Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span>
+    </span>
+  </>;
 }
 function Reveal({ children, className = "" }: { children: ReactNode; className?: string }) {
   const enabled = useMotionEnabled();
@@ -296,7 +295,10 @@ function App() {
     sync(); query.addEventListener("change", sync);
     return () => query.removeEventListener("change", sync);
   }, []);
-  useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
+  useEffect(()=>{
+    document.documentElement.dataset.theme=theme;
+    document.querySelector<HTMLLinkElement>('link[rel="icon"]')?.setAttribute("href",`./brand/logo-mark-${theme}.svg`);
+  },[theme]);
   useEffect(()=>{
     document.documentElement.dataset.motion = animated ? "on" : "off";
     document.documentElement.dataset.motionSource = motionMode === "system" ? "system" : "manual";
@@ -312,7 +314,7 @@ function App() {
     <a className="skip-link" href="#main">Skip to content</a>
     <motion.div className="scroll-progress" style={{scaleX:animated?progress:scrollYProgress}} aria-hidden="true"/>
     <header className="site-header">
-      <button className="brand" onClick={()=>scrollTo("top")} aria-label="Syed Ali Mustafa Wasti, back to top"><Mark/><span className="brand-name">Syed Ali Mustafa Wasti<span className="brand-sub">DEVELOPER / DUBAI</span></span></button>
+      <button className="brand" onClick={()=>scrollTo("top")} aria-label="Syed Ali Mustafa Wasti, back to top"><BrandLogo theme={theme}/></button>
       <nav aria-label="Main navigation">{[["Selected work","work"],["GitHub","github-work"],["Experience","experience"],["About","about"],["Coursework","coursework"]].map(([label,id])=><button key={id} onClick={()=>scrollTo(id)}>{label}</button>)}</nav>
       <div className="header-actions"><button className="icon-button motion-control" onClick={()=>setMotionMode(animated?"off":"on")}
         aria-label={animated?"Pause animations":"Enable animations"} aria-pressed={animated} data-testid="motion-toggle"
