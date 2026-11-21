@@ -24,8 +24,21 @@ type Filter = "All work" | "Web development" | "Data & ML" | "Systems";
 
 const projects: {
   id: string; title: string; category: Filter; date: string; summary: string;
-  stack: string[]; metric: string; label: string; href: string; details: string[];
+  stack: string[]; metric: string; label: string; href: string; linkLabel?: string; details: string[];
 }[] = [
+  {
+    id: "setline", title: "Setline · collect, then connect.", category: "Web development",
+    date: "Nov 2026", summary: "A bilingual Pokémon TCG collector marketplace demo with master-set checklists, want lists, and multi-vendor shopping in AED.",
+    stack: ["Next.js 16", "TypeScript", "PostgreSQL", "Prisma", "English / Arabic"],
+    metric: "EN / AR", label: "with native RTL layouts",
+    href: "https://setline-chi.vercel.app", linkLabel: "Explore live demo",
+    details: [
+      "Built locale-aware English and Arabic interfaces with next-intl, including right-to-left layouts and collector checklists.",
+      "Implemented catalog-linked listings, faceted marketplace search, lowest-offer comparisons, vendor onboarding, and seller order management.",
+      "Connected Auth.js, Prisma and PostgreSQL with validated server actions, stock reservation, and Stripe test-mode checkout in AED.",
+      "Added Vitest coverage for listing validation and order states, with lint, test, and build checks in GitHub Actions."
+    ]
+  },
   {
     id: "myrit", title: "A campus, connected.", category: "Web development",
     date: "Nov 2025 — Apr 2026", summary: "myRIT Student Application: a modular student portal for academic tracking, advisor scheduling, and campus life.",
@@ -226,6 +239,11 @@ function Profile({ animated }: { animated: boolean }) {
 }
 function ProjectVisual({ id }: { id: string }) {
   const enabled = useMotionEnabled();
+  if (id === "setline") return <div className="visual setline-visual">
+    <div className="setline-preview-heading"><strong>setline</strong><span>EN / <span lang="ar" dir="rtl">عربي</span></span></div>
+    <div className="setline-preview-copy"><span className="visual-caption">COLLECTOR MARKETPLACE</span><strong>Track your collection.<br/>Find your next card.</strong></div>
+    <div className="setline-preview-features"><span><Check size={14}/> Master sets</span><span>Compare sellers</span><span>AED</span></div>
+  </div>;
   if (id === "myrit") return <div className="visual portal">
     <div className="portal-rail"><strong>myRIT</strong><span>Overview</span><span>Academics</span><span>Campus life</span></div>
     <div className="portal-main"><div className="mini-heading"><span>Your campus, in one place.</span><span className="mini-avatar">AW</span></div>
@@ -269,7 +287,7 @@ const ProjectCard = forwardRef<HTMLElement, { project: typeof projects[number] }
       </div>
       <AnimatePresence initial={false}>{open && <motion.div id={`details-${project.id}`} initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}} className="project-details">
         <ul>{project.details.map(p=><li key={p}>{p}</li>)}</ul>
-        <ExtLink href={project.href} className="text-link"><Github size={16}/> View repository <ArrowUpRight size={16}/></ExtLink>
+        <ExtLink href={project.href} className="text-link">{!project.linkLabel && <Github size={16}/>} {project.linkLabel || "View repository"} <ArrowUpRight size={16}/></ExtLink>
       </motion.div>}</AnimatePresence>
     </div>
   </motion.article>;
@@ -366,7 +384,7 @@ function App() {
         <Reveal><div className="section-heading"><div><span className="section-label">01 / SELECTED WORK</span><h2>Built to solve<br/>real problems.</h2></div><p>From student platforms to market analysis.<br/>A selection of projects and the engineering behind them.</p></div></Reveal>
         <LayoutGroup id="projects">
           <div className="project-filters" aria-label="Filter projects">{filters.map(f=><button aria-pressed={filter===f} onClick={()=>setFilter(f)} key={f} className={filter===f?"active":""} data-testid={`filter-${f}`}>
-            {filter===f&&<motion.span layoutId="filter-pill" className="filter-pill" transition={spring}/>}<span className="filter-text">{f}</span><span className="filter-count">{f==="All work"?5:projects.filter(p=>p.category===f).length}</span>
+            {filter===f&&<motion.span layoutId="filter-pill" className="filter-pill" transition={spring}/>}<span className="filter-text">{f}</span><span className="filter-count">{f==="All work"?projects.length:projects.filter(p=>p.category===f).length}</span>
           </button>)}</div>
           <motion.div layout className="projects-grid"><AnimatePresence mode="popLayout">{projects.filter(p=>filter==="All work"||p.category===filter).map(p=><ProjectCard key={p.id} project={p}/>)}</AnimatePresence></motion.div>
         </LayoutGroup>

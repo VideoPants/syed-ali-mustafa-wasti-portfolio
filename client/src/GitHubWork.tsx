@@ -30,9 +30,9 @@ export default function GitHubWork() {
     </div>
     <div className="github-stats">
       <div><strong>{githubRepos.length}</strong><span>repositories</span></div>
-      <div><strong>9</strong><span>authored pull requests</span></div>
-      <div><strong>6</strong><span>authored PRs merged</span></div>
-      <div><strong>2</strong><span>authored PRs open</span></div>
+      <div><strong>{contributions.filter(c=>c.kind==="Authored PR").length}</strong><span>authored pull requests</span></div>
+      <div><strong>{contributions.filter(c=>c.kind==="Authored PR"&&c.state==="Merged").length}</strong><span>authored PRs merged</span></div>
+      <div><strong>{contributions.filter(c=>c.kind==="Authored PR"&&c.state==="Open").length}</strong><span>authored PRs open</span></div>
     </div>
     <div className="github-toolbar">
       <div className="github-view-tabs" aria-label="GitHub collection">
@@ -62,12 +62,12 @@ export default function GitHubWork() {
         {view==="Repositories"?<div className="github-repo-grid">
           {visibleRepos.map(r=><article className="github-repo-card" key={r.id} data-testid={`github-repo-${r.id}`}>
             <div className="github-card-meta"><span>{r.category}</span><span className="github-kind-badge">{r.kind==="Original"?"Own repository":r.kind}</span></div>
-            <h3>{r.title}</h3><span className="github-repo-name">{r.repo}</span>
-            <p>{r.summary} <a href={r.evidence} target="_blank" rel="noopener noreferrer" className="github-evidence">Inspect code <ArrowUpRight size={12}/></a></p>
+            <h3>{r.title}</h3><span className="github-repo-name">{r.privateSource ? "Private source" : r.repo}</span>
+            <p>{r.summary} {!r.privateSource&&<a href={r.evidence} target="_blank" rel="noopener noreferrer" className="github-evidence">Inspect code <ArrowUpRight size={12}/></a>}</p>
             <div className="tags">{r.tags.map(t=><span key={t}>{t}</span>)}</div>
             <div className="github-card-footer">
-              <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer"><Github size={15}/> Repository <ArrowUpRight size={14}/></a>
-              {r.kind!=="Contribution fork"&&<a href={`https://github.com/${r.repo}/commits/?author=VideoPants`} target="_blank" rel="noopener noreferrer">My commits <ArrowUpRight size={14}/></a>}
+              {r.privateSource ? r.liveUrl&&<a href={r.liveUrl} target="_blank" rel="noopener noreferrer">Explore live site <ArrowUpRight size={14}/></a> : <a href={`https://github.com/${r.repo}`} target="_blank" rel="noopener noreferrer"><Github size={15}/> Repository <ArrowUpRight size={14}/></a>}
+              {!r.privateSource&&r.kind!=="Contribution fork"&&<a href={`https://github.com/${r.repo}/commits/?author=VideoPants`} target="_blank" rel="noopener noreferrer">My commits <ArrowUpRight size={14}/></a>}
             </div>
           </article>)}
         </div>:<div className="github-activity-list">

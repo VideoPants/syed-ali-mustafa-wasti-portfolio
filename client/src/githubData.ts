@@ -2,8 +2,23 @@ export type RepoKind = "Original" | "Team project" | "Contribution fork";
 export type GitHubRepo = {
   id: string; title: string; repo: string; kind: RepoKind; category: string;
   summary: string; tags: string[]; evidence: string; note?: string;
+  privateSource?: boolean; liveUrl?: string;
 };
 export const githubRepos: GitHubRepo[] = [
+  {
+    id: "setline-code", title: "Setline · bilingual collector marketplace", repo: "VideoPants/setline",
+    kind: "Original", category: "Full-stack commerce", privateSource: true,
+    summary: "A Pokémon TCG marketplace demo with master-set tracking, want lists, seller comparisons, vendor dashboards, and Stripe test-mode checkout in AED. English and Arabic interfaces support native RTL layouts.",
+    tags: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Prisma", "PostgreSQL", "Auth.js", "next-intl", "Stripe test mode", "Zod", "Vitest"],
+    evidence: "https://setline-chi.vercel.app", liveUrl: "https://setline-chi.vercel.app"
+  },
+  {
+    id: "portfolio-code", title: "Personal portfolio · interactive engineering showcase", repo: "VideoPants/syed-ali-mustafa-wasti-portfolio",
+    kind: "Original", category: "Interactive web development", privateSource: true,
+    summary: "A responsive React portfolio with theme-aware profile and stack terminals, searchable projects and coursework, pausable motion, an animated WebGL background, and a server-side contact endpoint.",
+    tags: ["React", "TypeScript", "Vite", "Motion", "Anime.js", "React Bits", "OGL", "Resend", "Turnstile", "Vercel"],
+    evidence: "https://syed-ali-mustafa-wasti-portfolio.vercel.app", liveUrl: "https://syed-ali-mustafa-wasti-portfolio.vercel.app"
+  },
   {
     id: "drover", title: "Discord Drover · Linux port", repo: "VideoPants/discord-drover-linux",
     kind: "Original", category: "Linux systems",
@@ -53,10 +68,10 @@ export const githubRepos: GitHubRepo[] = [
     note: "My contributions include six merged authored PRs, direct bug-fix commits, and integration of a teammate’s PR."
   },
   {
-    id: "omarchy-code", title: "Omarchy · browser-aware web apps", repo: "VideoPants/omarchy",
+    id: "omarchy-code", title: "Omarchy · web apps & clock-time reminders", repo: "VideoPants/omarchy",
     kind: "Contribution fork", category: "Linux automation",
-    summary: "An upstream proposal adding default-browser web-app launchers, persistent desktop-entry identification, backward-compatible discovery, migration logic, and shell regression tests.",
-    tags: ["Bash", "xdg-open", "Desktop entries", "Migration", "Shell tests"],
+    summary: "Contributions proposing browser-aware web-app launching and clock-time reminders, including typed scheduling previews, next-day rollover, systemd calendar timers, and parsing regression tests.",
+    tags: ["Bash", "QML", "JavaScript", "systemd", "xdg-open", "Desktop entries", "Shell tests"],
     evidence: "https://github.com/omacom/omarchy/pull/11044",
     note: "Contribution to omacom/omarchy. This is an open proposal, not a shipped upstream feature."
   },
@@ -137,6 +152,9 @@ export type Contribution = {
   date: string; summary: string; url: string; tags: string[];
 };
 export const contributions: Contribution[] = [
+  { id:"omarchy-reminders-pr",repo:"omacom/omarchy",title:"Schedule reminders for a time of day",original:"Let reminders be set for a time of day",kind:"Authored PR",state:"Open",date:"Oct 2026",
+    summary:"Extended the reminder prompt with clock times, short durations, and a scheduling preview. Added next-day rollover, UTC systemd calendar timers for wall-clock scheduling across suspend and daylight-saving changes, and parsing regression tests while preserving numeric minute countdowns.",
+    url:"https://github.com/omacom/omarchy/pull/15136",tags:["Bash","QML","JavaScript","systemd","Time parsing","Regression tests"] },
   { id:"celestune-pr",repo:"FlipZ3ro/celestune-bar",title:"Restore Omarchy 4 media controls",kind:"Authored PR",state:"Closed, unmerged",date:"Sep 2026",
     summary:"Replaced the unavailable shell media proxy with direct MPRIS control, PipeWire-aware player selection, an English tooltip, and configurable distro branding.",
     url:"https://github.com/FlipZ3ro/celestune-bar/pull/2",tags:["QML","MPRIS","PipeWire"] },
